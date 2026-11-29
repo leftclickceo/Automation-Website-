@@ -176,12 +176,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (heroSketchBtn && heroSketchInput) {
     heroSketchBtn.addEventListener('click', () => {
       const query = heroSketchInput.value.trim() || 'Custom Workflow Agent';
-      
+
       // Check if it matches a preset
       let matched = null;
       for (const key in sketchPlaybook) {
         if (sketchPlaybook[key].query.toLowerCase().includes(query.toLowerCase()) ||
-            query.toLowerCase().includes(sketchPlaybook[key].title.toLowerCase())) {
+          query.toLowerCase().includes(sketchPlaybook[key].title.toLowerCase())) {
           matched = sketchPlaybook[key];
           break;
         }
@@ -315,11 +315,120 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
   };
 
+  // ========================================================
+  // DEMO TIMELINE STEPS FOR "WHAT WE BUILD" AGENT CARDS
+  // Keyed by agent name.
+  // To edit or add steps for any agent, update its entry below.
+  // Supported roles: 'Trigger', 'Agent', 'Person', 'Result'
+  // ========================================================
+  const agentDemoSteps = {
+    'Lead Responder': [
+      { role: 'Trigger', text: 'New inbound lead inquiry submitted through website form.' },
+      { role: 'Agent', text: 'Enriches lead profile and checks qualification criteria.' },
+      { role: 'Agent', text: 'Account size exceeds 500 threshold with unconfirmed budget.' },
+      { role: 'Person', text: 'Flagged for account executive review before sending reply.' },
+      { role: 'Result', text: 'Lead briefing and drafted response sent to rep.' }
+    ],
+    'Meeting Prepper': [
+      { role: 'Trigger', text: 'Discovery call scheduled on the calendar for tomorrow morning.' },
+      { role: 'Agent', text: 'Pulls attendee profile, interaction history, and past support tickets.' },
+      { role: 'Agent', text: 'Conflicting account contact records detected across CRM entries.' },
+      { role: 'Person', text: 'Requests rep confirmation on primary account stakeholder.' },
+      { role: 'Result', text: 'One-page pre-call brief delivered to rep in Slack.' }
+    ],
+    'Follow-up Closer': [
+      { role: 'Trigger', text: 'Sales call recording completed and uploaded.' },
+      { role: 'Agent', text: 'Extracts action items, updates deal stage, and drafts follow-up email.' },
+      { role: 'Agent', text: 'Prospect requested custom pricing terms during call.' },
+      { role: 'Person', text: 'Prompts rep to approve revised pricing before sending.' },
+      { role: 'Result', text: 'Call summary logged and approved follow-up email queued.' }
+    ],
+    'Ticket Resolver': [
+      { role: 'Trigger', text: 'Support ticket received asking for order tracking update.' },
+      { role: 'Agent', text: 'Locates shipping carrier tracking details and verifies order status.' },
+      { role: 'Trigger', text: 'Customer replies requesting a refund exceeding $50 threshold.' },
+      { role: 'Person', text: 'Routes ticket to support manager for manual refund authorization.' },
+      { role: 'Result', text: 'Tracking status sent; refund request queued for operator.' }
+    ],
+    'Dispute Handler': [
+      { role: 'Trigger', text: 'Chargeback notification received from payment processor.' },
+      { role: 'Agent', text: 'Compiles signed delivery proof, order logs, and customer history.' },
+      { role: 'Agent', text: 'Disputed charge amount exceeds standard authorization threshold.' },
+      { role: 'Person', text: 'Notifies finance lead to review drafted contest response.' },
+      { role: 'Result', text: 'Evidence package prepared and awaiting final confirmation.' }
+    ],
+    'Feedback Synthesizer': [
+      { role: 'Trigger', text: 'Incoming customer feedback and survey responses received.' },
+      { role: 'Agent', text: 'Categorizes comments into product feature buckets and logs clusters.' },
+      { role: 'Trigger', text: 'Critical keyword indicates potential service outage.' },
+      { role: 'Person', text: 'Immediately alerts on-call engineering lead.' },
+      { role: 'Result', text: 'Weekly summary updated and urgent report flagged.' }
+    ],
+    'Reporting Agent': [
+      { role: 'Trigger', text: 'Weekly scheduled reporting run initiated.' },
+      { role: 'Agent', text: 'Queries database metrics and computes week-over-week deltas.' },
+      { role: 'Agent', text: 'Metric discrepancy exceeds 20% compared to forecast baseline.' },
+      { role: 'Person', text: 'Requests operator validation before dispatching brief.' },
+      { role: 'Result', text: 'Validated weekly report posted to operations channel.' }
+    ],
+    'Vendor Onboarder': [
+      { role: 'Trigger', text: 'New vendor intake record created in database.' },
+      { role: 'Agent', text: 'Sends onboarding packet and tracks required compliance forms.' },
+      { role: 'Agent', text: 'Uploaded security certificate fails automated audit check.' },
+      { role: 'Person', text: 'Alerts compliance officer to inspect vendor documentation.' },
+      { role: 'Result', text: 'Verified documents archived and exception flagged.' }
+    ],
+    'Inventory Balancer': [
+      { role: 'Trigger', text: 'Daily warehouse inventory sync completes.' },
+      { role: 'Agent', text: 'Calculates restock dates based on recent fulfillment velocity.' },
+      { role: 'Agent', text: 'Drafts replenishment purchase order for low-stock items.' },
+      { role: 'Person', text: 'Hands off purchase order to operations manager for payment release.' },
+      { role: 'Result', text: 'Restock PO drafted and queued for approval.' }
+    ],
+    'Invoice Processor': [
+      { role: 'Trigger', text: 'New vendor invoice arrives via accounting inbox.' },
+      { role: 'Agent', text: 'Extracts line items, totals, and matched purchase order number.' },
+      { role: 'Agent', text: 'Invoice total does not match approved purchase order record.' },
+      { role: 'Person', text: 'Flags line discrepancy for controller review.' },
+      { role: 'Result', text: 'Audit note attached and pre-filled entry held for approval.' }
+    ],
+    'Billing Reconciler': [
+      { role: 'Trigger', text: 'Daily bank deposit feed connects and syncs transactions.' },
+      { role: 'Agent', text: 'Matches payment records to active customer contract billing schedules.' },
+      { role: 'Trigger', text: 'Customer payment note requests custom settlement schedule.' },
+      { role: 'Person', text: 'Alerts billing manager to review requested contract adjustment.' },
+      { role: 'Result', text: 'Matched accounts reconciled and disputed entry routed to person.' }
+    ],
+    'Expense Auditor': [
+      { role: 'Trigger', text: 'Corporate card receipt uploaded by employee.' },
+      { role: 'Agent', text: 'Matches receipt amount, merchant category, and expense policy.' },
+      { role: 'Agent', text: 'Submitted transaction receipt does not reconcile with card statement.' },
+      { role: 'Person', text: 'Requests employee clarification and controller sign-off.' },
+      { role: 'Result', text: 'Policy-compliant expenses approved; unverified charge flagged.' }
+    ]
+  };
+
+  function openAgentCardModal(agentName, cat) {
+    if (!agentsDatabase[cat]) return;
+    const agent = agentsDatabase[cat].find(a => a.name === agentName);
+    if (!agent) return;
+    const steps = agentDemoSteps[agentName] || [];
+    openSharedDemoModal({
+      title: agent.name,
+      category: cat.toUpperCase(),
+      desc: agent.desc,
+      tools: agent.tools,
+      rule: agent.asks,
+      steps: steps,
+      channel: `${agent.name} Simulation`
+    });
+  }
+
   function renderAgents(cat) {
     if (!matrixContainer || !agentsDatabase[cat]) return;
     const cards = agentsDatabase[cat];
     matrixContainer.innerHTML = cards.map(c => `
-      <div class="agent-dir-card">
+      <div class="agent-dir-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${c.name} - See how it works" data-agent="${c.name}" data-cat="${cat}">
         <div>
           <h3 class="card-agent-name">${c.name}</h3>
           <p class="card-agent-desc">${c.desc}</p>
@@ -332,9 +441,50 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="asks-rule-box">
             <strong>Rule:</strong> ${c.asks}
           </div>
+          <div class="card-action-link-wrap">
+            <span class="card-see-link">See how it works &rarr;</span>
+          </div>
         </div>
       </div>
     `).join('');
+
+    const cardEls = matrixContainer.querySelectorAll('.agent-dir-card');
+    cardEls.forEach(card => {
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      card.addEventListener('pointerdown', (e) => {
+        startX = e.clientX;
+        startY = e.clientY;
+        isDragging = false;
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        if (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8) {
+          isDragging = true;
+        }
+      });
+
+      card.addEventListener('click', (e) => {
+        if (isDragging) {
+          e.preventDefault();
+          return;
+        }
+        const agentName = card.getAttribute('data-agent');
+        const agentCat = card.getAttribute('data-cat');
+        openAgentCardModal(agentName, agentCat);
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const agentName = card.getAttribute('data-agent');
+          const agentCat = card.getAttribute('data-cat');
+          openAgentCardModal(agentName, agentCat);
+        }
+      });
+    });
   }
 
   matrixTabs.forEach(tab => {
@@ -731,5 +881,316 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // ========================================================
+  // 9. HOW IT WORKS MODAL (Shared by Agents & Local Automations)
+  // ========================================================
+  const localDemoModal = document.getElementById('local-demo-modal');
+  const closeLocalModalBtn = document.getElementById('close-local-modal');
+  const replayLocalDemoBtn = document.getElementById('replay-local-demo');
+  const localModalCategory = document.getElementById('local-modal-category');
+  const localModalTitle = document.getElementById('local-modal-title');
+  const localModalDesc = document.getElementById('local-modal-desc');
+  const modalToolsBlock = document.getElementById('modal-tools-block');
+  const localModalTools = document.getElementById('local-modal-tools');
+  const localChannelName = document.getElementById('local-channel-name');
+  const localChatTimeline = document.getElementById('local-chat-timeline');
+  const modalHandoffBlock = document.getElementById('modal-handoff-block');
+  const localModalHandoffText = document.getElementById('local-modal-handoff-text');
+  const modalBookCallBtn = document.getElementById('modal-book-call-btn');
+  const localDemoBtns = document.querySelectorAll('.local-demo-btn');
+
+  const localDemos = {
+    'missed-call': {
+      title: 'Missed-call text-back',
+      desc: 'Sends a text within seconds of a missed call, with a link to book.',
+      rule: 'the customer asks for something unusual or sounds upset.',
+      channel: 'SMS Automation',
+      steps: [
+        { role: 'Trigger', text: 'Missed call from a new customer, 6:12 pm' },
+        { role: 'Agent', text: "Hi, it's Bright Smile Dental. Sorry we missed you! Want to book a time?" },
+        { role: 'Customer', text: 'Yes, anything Friday?' },
+        { role: 'Agent', text: 'Friday 3:00 pm is open. Shall I book it?' },
+        { role: 'Result', text: "Booked. Added to the owner's calendar." }
+      ]
+    },
+    'ai-receptionist': {
+      title: 'AI receptionist',
+      desc: "Answers calls and common questions, takes the customer's details, and passes them to you.",
+      rule: "it's an emergency, a complaint, or a question outside the answers you approved.",
+      channel: 'Voice & Dispatch System',
+      steps: [
+        { role: 'Trigger', text: 'Call at 9:40 pm, after hours' },
+        { role: 'Agent', text: 'Thanks for calling Northside Plumbing. How can I help?' },
+        { role: 'Customer', text: 'Do you do emergency call-outs?' },
+        { role: 'Agent', text: "Yes. I'll take a few details and pass them to the team. What's your address and the problem?" },
+        { role: 'Result', text: 'Marked urgent. Summary sent to the owner right away.' }
+      ]
+    },
+    'whatsapp-booking': {
+      title: 'WhatsApp booking',
+      desc: 'Customers pick a time in chat and get a confirmation and a reminder.',
+      rule: 'they need a reschedule or special request outside your booking rules.',
+      channel: 'WhatsApp Automation',
+      steps: [
+        { role: 'Customer', text: 'Are you free Friday?' },
+        { role: 'Agent', text: 'Yes! I have 10:00, 1:00 and 3:00. Which suits you?' },
+        { role: 'Customer', text: '3:00 please' },
+        { role: 'Agent', text: "Confirmed for Friday at 3:00 pm. I'll remind you the day before." },
+        { role: 'Owner', text: 'New booking added to your calendar.' }
+      ]
+    },
+    'instant-quotes': {
+      title: 'Instant quotes',
+      desc: 'Collects the job details and sends a quote in minutes using your price rules.',
+      rule: 'the job falls outside your price rules.',
+      channel: 'Instant Price Estimator',
+      steps: [
+        { role: 'Customer', text: 'How much for an AC service?' },
+        { role: 'Agent', text: "Happy to help. What's the AC model, your area, and what's the problem?" },
+        { role: 'Customer', text: 'Split AC, Zone 3, not cooling' },
+        { role: 'Agent', text: "Based on your price list, that's [quote amount]. Want me to book a visit?" },
+        { role: 'Result', text: 'Quote sent in 2 minutes. If a job is outside the price rules, the owner approves it first.' }
+      ]
+    },
+    'review-requests': {
+      title: 'Review requests',
+      desc: 'Asks happy customers for a Google review after each job.',
+      rule: 'a customer replies unhappy. That message goes to you privately.',
+      channel: 'Reputation & Review Flow',
+      steps: [
+        { role: 'Trigger', text: 'Job marked done' },
+        { role: 'Agent', text: 'Thanks for choosing us! If you were happy, would you leave a quick review? [link]' },
+        { role: 'Customer', text: 'Sure, done!' },
+        { role: 'Result', text: 'New 5-star Google review.' },
+        { role: 'Owner', text: 'If a customer replies unhappy, the message goes only to you, not to Google.' }
+      ]
+    },
+    'win-back': {
+      title: 'Win-back messages',
+      desc: "Reaches out to past customers who haven't booked in a while.",
+      rule: "a reply asks something the system can't answer.",
+      channel: 'Win-back Retention Agent',
+      steps: [
+        { role: 'Trigger', text: "Customer's last visit was 6 months ago" },
+        { role: 'Agent', text: "Hi Sam, it's been a while since your last visit. We have openings this week." },
+        { role: 'Customer', text: 'Yes please, Thursday?' },
+        { role: 'Agent', text: 'Thursday 4:00 pm is free. Booked!' },
+        { role: 'Result', text: 'A past customer is back on the calendar.' }
+      ]
+    }
+  };
+
+  let currentActiveDemoData = null;
+  let localStepTimeouts = [];
+  let lastLocalFocusTarget = null;
+
+  function clearLocalTimeouts() {
+    localStepTimeouts.forEach(t => clearTimeout(t));
+    localStepTimeouts = [];
+  }
+
+  function renderLocalStep(step) {
+    const roleLower = step.role.toLowerCase();
+    const roleUpper = step.role.toUpperCase();
+
+    if (roleLower === 'trigger') {
+      return `
+        <div class="chat-step chat-step-trigger">
+          <span class="chat-step-tag tag-trigger">TRIGGER</span>
+          <span class="chat-trigger-text">${step.text}</span>
+        </div>
+      `;
+    }
+    if (roleLower === 'person' || roleLower === 'owner') {
+      return `
+        <div class="chat-step chat-step-person">
+          <div class="bubble-person">
+            <div class="bubble-header"><span class="chat-step-tag tag-person">${roleUpper}</span></div>
+            <p class="chat-msg">${step.text}</p>
+          </div>
+        </div>
+      `;
+    }
+    if (roleLower === 'result') {
+      return `
+        <div class="chat-step chat-step-result">
+          <div class="bubble-result">
+            <div class="bubble-header"><span class="chat-step-tag tag-result">RESULT</span></div>
+            <p class="chat-msg">${step.text}</p>
+          </div>
+        </div>
+      `;
+    }
+    if (roleLower === 'customer') {
+      return `
+        <div class="chat-step chat-step-customer">
+          <div class="bubble-customer">
+            <div class="bubble-header"><span class="chat-step-tag tag-customer">CUSTOMER</span></div>
+            <p class="chat-msg">${step.text}</p>
+          </div>
+        </div>
+      `;
+    }
+    // Agent
+    return `
+      <div class="chat-step chat-step-agent">
+        <div class="bubble-agent">
+          <div class="bubble-header"><span class="chat-step-tag tag-agent">AGENT</span></div>
+          <p class="chat-msg">${step.text}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function playLocalTimeline(steps, channelName) {
+    clearLocalTimeouts();
+    if (!localChatTimeline) return;
+    if (localChannelName) localChannelName.textContent = channelName || 'Live Simulation';
+
+    localChatTimeline.innerHTML = (steps || []).map(s => renderLocalStep(s)).join('');
+    const stepEls = localChatTimeline.querySelectorAll('.chat-step');
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      stepEls.forEach(el => el.classList.add('visible'));
+      return;
+    }
+
+    stepEls.forEach((el, idx) => {
+      const timeoutId = setTimeout(() => {
+        el.classList.add('visible');
+        localChatTimeline.scrollTop = localChatTimeline.scrollHeight;
+      }, idx * 1200);
+      localStepTimeouts.push(timeoutId);
+    });
+  }
+
+  function openSharedDemoModal(data) {
+    if (!localDemoModal) return;
+    lastLocalFocusTarget = document.activeElement;
+    currentActiveDemoData = data;
+
+    if (localModalCategory) {
+      localModalCategory.textContent = data.category || 'AUTOMATION';
+    }
+    if (localModalTitle) {
+      localModalTitle.textContent = data.title;
+    }
+    if (localModalDesc) {
+      localModalDesc.textContent = data.desc;
+    }
+
+    if (modalToolsBlock && localModalTools) {
+      if (data.tools && data.tools.length > 0) {
+        localModalTools.innerHTML = data.tools.map(t => `<span class="tool-chip">${t}</span>`).join('');
+        modalToolsBlock.style.display = 'block';
+      } else {
+        modalToolsBlock.style.display = 'none';
+      }
+    }
+
+    if (modalHandoffBlock && localModalHandoffText) {
+      if (data.rule) {
+        localModalHandoffText.textContent = data.rule;
+        modalHandoffBlock.style.display = 'block';
+      } else {
+        modalHandoffBlock.style.display = 'none';
+      }
+    }
+
+    localDemoModal.classList.add('open');
+    localDemoModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    playLocalTimeline(data.steps, data.channel);
+
+    if (closeLocalModalBtn) {
+      closeLocalModalBtn.focus();
+    }
+  }
+
+  function closeLocalModal() {
+    if (!localDemoModal) return;
+    clearLocalTimeouts();
+    localDemoModal.classList.remove('open');
+    localDemoModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastLocalFocusTarget && typeof lastLocalFocusTarget.focus === 'function') {
+      lastLocalFocusTarget.focus();
+    }
+  }
+
+  // Local Business buttons
+  localDemoBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const demoKey = btn.getAttribute('data-demo');
+      const demo = localDemos[demoKey];
+      if (!demo) return;
+      openSharedDemoModal({
+        title: demo.title,
+        category: 'LOCAL BUSINESS',
+        desc: demo.desc,
+        tools: [],
+        rule: demo.rule || '',
+        steps: demo.steps,
+        channel: demo.channel
+      });
+    });
+  });
+
+  if (closeLocalModalBtn) {
+    closeLocalModalBtn.addEventListener('click', closeLocalModal);
+  }
+
+  if (replayLocalDemoBtn) {
+    replayLocalDemoBtn.addEventListener('click', () => {
+      if (currentActiveDemoData && currentActiveDemoData.steps) {
+        playLocalTimeline(currentActiveDemoData.steps, currentActiveDemoData.channel);
+      }
+    });
+  }
+
+  if (modalBookCallBtn) {
+    modalBookCallBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeLocalModal();
+      openFitModal();
+    });
+  }
+
+  if (localDemoModal) {
+    localDemoModal.addEventListener('click', (e) => {
+      if (e.target === localDemoModal) {
+        closeLocalModal();
+      }
+    });
+
+    localDemoModal.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const focusable = localDemoModal.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && localDemoModal && localDemoModal.classList.contains('open')) {
+      closeLocalModal();
+    }
+  });
 
 });
