@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. ROTATING HEADLINE WORD
   // ========================================================
   const rotatingWordEl = document.getElementById('rotating-word');
-  const words = ['enquiry', 'quote', 'follow-up', 'missed-call'];
+  const words = ['follow-up', 'quoting', 'data-entry', 'booking'];
   let currentWordIdx = 0;
 
   if (rotatingWordEl) {
@@ -105,6 +105,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeSketchBtn = document.getElementById('close-sketch-modal');
   const heroSketchInput = document.getElementById('hero-sketch-input');
   const heroSketchBtn = document.getElementById('hero-sketch-btn');
+  const openSketchBtns = document.querySelectorAll('.open-sketch-modal-btn');
+  const modalSketchInput = document.getElementById('modal-sketch-input');
+  const modalSketchUpdateBtn = document.getElementById('modal-sketch-update-btn');
   const pillChips = document.querySelectorAll('.pill-chip');
 
   const modalAgentTitle = document.getElementById('modal-agent-title');
@@ -115,69 +118,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalConnectsTags = document.getElementById('modal-connects-tags');
   const modalStartText = document.getElementById('modal-start-text');
 
-  const sketchPlaybook = {
-    'reply-lead': {
-      title: 'Lead Responder',
-      query: 'Reply to every new enquiry within a minute',
-      trigger: 'A new enquiry or contact form submission arrives.',
-      handsOff: 'The job is outside your service area or asks for custom pricing.',
+  function buildGenericSketch(rawTask) {
+    const cleanTask = (rawTask || '').trim() || 'your repetitive task';
+    const isDefault = cleanTask.toLowerCase() === 'your repetitive task';
+    return {
+      title: isDefault ? 'Custom Automation Sketch' : 'Custom Task Automation',
+      query: cleanTask,
+      trigger: `A new request, message, form, or scheduled step starts "${cleanTask}".`,
+      handsOff: 'Anything unusual, urgent, or outside the rules and replies you approved.',
       steps: [
-        'Reads the incoming enquiry details right away',
-        'Sends a fast, polite reply within 60 seconds',
-        'Collects address, job type, and preferred time',
-        'Sends you a clean summary so you can follow up'
+        `Captures the incoming details needed for "${cleanTask}"`,
+        'Checks your rules, schedule, or existing records in your tools',
+        'Handles the routine reply, update, or draft preparation automatically',
+        'Sends you a clear summary or asks for your approval when needed'
       ],
-      connects: ['Gmail / Outlook', 'SMS', 'Calendar', 'a CRM'],
-      start: 'Fixed price, agreed on the free call. Demo before you pay.'
-    },
-    'follow-quote': {
-      title: 'Quote Agent',
-      query: 'Follow up on every quote automatically',
-      trigger: 'A quote has been sent with no customer reply after 48 hours.',
-      handsOff: 'The customer asks for a discount, scope change, or sounds hesitant.',
-      steps: [
-        'Tracks sent quotes in your sheet or CRM',
-        'Sends a friendly follow-up via SMS or email',
-        'Answers basic questions using your approved price rules',
-        'Notifies you immediately when the customer is ready to book'
-      ],
-      connects: ['Gmail / Outlook', 'SMS', 'Google Sheets', 'a CRM'],
-      start: 'Fixed price, agreed on the free call. Demo before you pay.'
-    },
-    'ask-review': {
-      title: 'Review Agent',
-      query: 'Ask every customer for a review',
-      trigger: 'A service job or appointment is marked complete.',
-      handsOff: 'A customer replies unhappy or notes an issue.',
-      steps: [
-        'Detects completed job in your calendar or job sheet',
-        'Sends a friendly text asking how the job went',
-        'Directs customers to your Google Review page with a 1-tap link',
-        'Routes any negative feedback privately to you'
-      ],
-      connects: ['Google Business', 'SMS', 'Google Sheets'],
-      start: 'Fixed price, agreed on the free call. Demo before you pay.'
-    },
-    'missed-call': {
-      title: 'Front Desk Agent',
-      query: 'Text back missed calls',
-      trigger: 'An incoming phone call goes unanswered.',
-      handsOff: 'The caller asks for something unusual or sounds upset.',
-      steps: [
-        'Detects the missed call within seconds',
-        'Sends a polite text with a link to book or reply',
-        'Collects the caller’s name, address, and job details',
-        'Passes the summary straight to your phone'
-      ],
-      connects: ['Phone / SMS', 'Calendar', 'WhatsApp'],
-      start: 'Fixed price, agreed on the free call. Demo before you pay.'
-    }
-  };
+      connects: ['Your Email / SMS', 'Calendar / Sheets', 'Your Existing Tools'],
+      start: '15-minute free call to map your process, followed by a fixed-price quote and a working demo before you pay.'
+    };
+  }
 
   function openSketchModal(data) {
     if (!sketchModal) return;
     modalAgentTitle.textContent = data.title;
     modalAgentSub.innerHTML = `For: &ldquo;${data.query}&rdquo;`;
+    if (modalSketchInput) {
+      modalSketchInput.value = data.query === 'your repetitive task' ? '' : data.query;
+    }
     modalTriggerText.textContent = data.trigger;
     modalHandsOffText.textContent = data.handsOff;
 
@@ -218,47 +184,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
   pillChips.forEach(chip => {
     chip.addEventListener('click', () => {
-      const key = chip.getAttribute('data-workflow');
-      if (sketchPlaybook[key]) {
-        heroSketchInput.value = sketchPlaybook[key].query;
-        openSketchModal(sketchPlaybook[key]);
+      const text = chip.textContent.trim();
+      if (heroSketchInput) heroSketchInput.value = text;
+      openSketchModal(buildGenericSketch(text));
+    });
+  });
+
+  openSketchBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openSketchModal(buildGenericSketch('your repetitive task'));
+      if (modalSketchInput) {
+        setTimeout(() => modalSketchInput.focus(), 60);
       }
     });
   });
 
+  if (modalSketchUpdateBtn && modalSketchInput) {
+    modalSketchUpdateBtn.addEventListener('click', () => {
+      openSketchModal(buildGenericSketch(modalSketchInput.value));
+    });
+    modalSketchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        openSketchModal(buildGenericSketch(modalSketchInput.value));
+      }
+    });
+  }
+
   if (heroSketchBtn && heroSketchInput) {
     heroSketchBtn.addEventListener('click', () => {
-      const query = heroSketchInput.value.trim() || 'Custom Workflow Agent';
-
-      // Check if it matches a preset
-      let matched = null;
-      for (const key in sketchPlaybook) {
-        if (sketchPlaybook[key].query.toLowerCase().includes(query.toLowerCase()) ||
-          query.toLowerCase().includes(sketchPlaybook[key].title.toLowerCase())) {
-          matched = sketchPlaybook[key];
-          break;
-        }
-      }
-
-      if (matched) {
-        openSketchModal(matched);
-      } else {
-        // Dynamic custom generation
-        openSketchModal({
-          title: query.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Automation',
-          query: query,
-          trigger: `A new message, call, or form matching '${query}' arrives.`,
-          handsOff: 'An emergency, a complaint, or anything outside the rules you approved.',
-          steps: [
-            `Reads the incoming request details for ${query}`,
-            'Checks your approved replies, schedule, and price rules',
-            'Prepares the message or booking link for the customer',
-            'Hands off to you on your phone when a person needs to step in'
-          ],
-          connects: ['Gmail / Outlook', 'SMS / WhatsApp', 'Calendar'],
-          start: 'Fixed price, agreed on the free call. Demo before you pay.'
-        });
-      }
+      const query = heroSketchInput.value.trim() || 'your repetitive task';
+      openSketchModal(buildGenericSketch(query));
     });
 
     // Rotate hero sketch input prompt when user hasn't edited it manually

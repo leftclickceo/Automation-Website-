@@ -3359,6 +3359,150 @@ button {
   text-decoration: underline;
 }
 
+.hero-secondary-cta {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ========================================================
+   WHAT I CAN AUTOMATE SECTION
+   ======================================================== */
+.what-automate-section {
+  padding: 64px 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.automate-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 32px;
+  margin-bottom: 28px;
+}
+
+.automate-group-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.automate-group-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 12px;
+}
+
+.automate-group-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #555555;
+}
+
+.automate-group-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.automate-group-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-red);
+}
+
+/* ========================================================
+   AUTOMATION OR AI AGENT? SECTION
+   ======================================================== */
+.vs-section {
+  padding: 56px 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.vs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.vs-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.vs-card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 10px;
+}
+
+.vs-card-desc {
+  font-size: 0.96rem;
+  color: #555555;
+  line-height: 1.6;
+}
+
+.vs-bottom-note {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: #444444;
+  font-weight: 500;
+}
+
+/* Sketch Modal Input Bar */
+.sketch-modal-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.modal-sketch-input {
+  flex: 1;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  font-family: var(--font-sans);
+  color: #111111;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.modal-sketch-input:focus {
+  border-color: #111111;
+}
+
+@media (max-width: 992px) {
+  .automate-groups-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .automate-groups-grid,
+  .vs-grid {
+    grid-template-columns: 1fr;
+  }
+  .sketch-modal-input-row {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 768px) {
   .about-layout {
     flex-direction: column;
