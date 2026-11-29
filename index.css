@@ -1849,11 +1849,21 @@ button {
   color: #888888;
 }
 
+.see-one-work-section {
+  padding-bottom: 56px;
+}
+
 .process-section {
-  padding-bottom: 64px;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.roi-calculator-section {
+  padding-bottom: 56px;
 }
 
 .pricing-section {
+  padding-top: 56px;
   padding-bottom: 56px;
 }
 
@@ -1861,7 +1871,7 @@ button {
    FAQ SECTION
    ======================================================== */
 .faq-section {
-  padding: 56px 0 80px 0;
+  padding: 48px 0 72px 0;
 }
 
 .faq-container {
@@ -3239,7 +3249,7 @@ button {
    ABOUT SECTION
    ======================================================== */
 .about-section {
-  padding: 56px 0;
+  padding: 48px 0;
   border-top: 1px solid var(--border-light);
 }
 

@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (footerEmailLink && siteConfig.contactEmail.trim()) {
     const email = siteConfig.contactEmail.trim();
     footerEmailLink.href = `mailto:${email}`;
-    footerEmailLink.textContent = email;
+    footerEmailLink.textContent = 'Contact';
     footerEmailLink.style.display = 'inline-block';
   }
   if (aboutLinksContainer && hasAboutLink) {
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. ROTATING HEADLINE WORD
   // ========================================================
   const rotatingWordEl = document.getElementById('rotating-word');
-  const words = ['enquiry', 'quote', 'follow-up', 'review'];
+  const words = ['enquiry', 'quote', 'follow-up', 'missed-call'];
   let currentWordIdx = 0;
 
   if (rotatingWordEl) {
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         // Dynamic custom generation
         openSketchModal({
-          title: query.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Agent',
+          title: query.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Automation',
           query: query,
           trigger: `A new message, call, or form matching '${query}' arrives.`,
           handsOff: 'An emergency, a complaint, or anything outside the rules you approved.',
@@ -664,7 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (selectedHours === 'under-10') {
         resultBadge.textContent = 'PROBABLY NOT YET';
         resultBadge.className = 'result-badge-red';
-        resultTitle.textContent = 'An agent may not pay back here.';
+        resultTitle.textContent = 'An automation may not pay back here.';
         resultBody.textContent = 'At this volume, or with this much judgment per case, the math is often thin. Book the free call anyway and I will tell you straight.';
       } else {
         resultBadge.textContent = 'HIGH ROI CANDIDATE';
