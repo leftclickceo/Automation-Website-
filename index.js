@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutLinkedinEl = document.getElementById('about-linkedin');
   const aboutEmailEl = document.getElementById('about-email');
   const aboutLinksContainer = document.getElementById('about-links');
+  const footerEmailLink = document.getElementById('footer-email-link');
   let hasAboutLink = false;
 
   if (aboutLinkedinEl && siteConfig.linkedinUrl.trim()) {
@@ -46,6 +47,12 @@ document.addEventListener('DOMContentLoaded', () => {
     aboutEmailEl.textContent = email;
     aboutEmailEl.style.display = 'inline-flex';
     hasAboutLink = true;
+  }
+  if (footerEmailLink && siteConfig.contactEmail.trim()) {
+    const email = siteConfig.contactEmail.trim();
+    footerEmailLink.href = `mailto:${email}`;
+    footerEmailLink.textContent = email;
+    footerEmailLink.style.display = 'inline-block';
   }
   if (aboutLinksContainer && hasAboutLink) {
     aboutLinksContainer.style.display = 'flex';
@@ -112,85 +119,57 @@ document.addEventListener('DOMContentLoaded', () => {
     'reply-lead': {
       title: 'Lead Responder',
       query: 'Reply to every new enquiry within a minute',
-      trigger: 'A new enquiry or contact form submission occurs.',
-      handsOff: 'Complex custom requirements or high-priority enterprise accounts.',
+      trigger: 'A new enquiry or contact form submission arrives.',
+      handsOff: 'The job is outside your service area or asks for custom pricing.',
       steps: [
-        'Enriches company and contact details within 45 seconds',
-        'Validates enquiry details against approved rules',
-        'Drafts tailored response addressing their specific request',
-        'Routes booking link or alerts your phone with lead brief'
+        'Reads the incoming enquiry details right away',
+        'Sends a fast, polite reply within 60 seconds',
+        'Collects address, job type, and preferred time',
+        'Sends you a clean summary so you can follow up'
       ],
-      connects: ['HubSpot', 'SMS', 'Slack', 'Gmail'],
+      connects: ['Gmail / Outlook', 'SMS', 'Calendar', 'a CRM'],
       start: 'Fixed price, agreed on the free call. Demo before you pay.'
     },
     'follow-quote': {
       title: 'Quote Agent',
       query: 'Follow up on every quote automatically',
-      trigger: 'A quote has been delivered with no customer response after 48 hours.',
-      handsOff: 'The customer requests custom discounts, changes, or sounds hesitant.',
+      trigger: 'A quote has been sent with no customer reply after 48 hours.',
+      handsOff: 'The customer asks for a discount, scope change, or sounds hesitant.',
       steps: [
-        'Monitors active quotes and delivery status',
-        'Sends friendly, automated follow-up via email or SMS',
-        'Answers common questions about quote items using approved price rules',
-        'Notifies you immediately when the customer approves or has questions'
+        'Tracks sent quotes in your sheet or CRM',
+        'Sends a friendly follow-up via SMS or email',
+        'Answers basic questions using your approved price rules',
+        'Notifies you immediately when the customer is ready to book'
       ],
-      connects: ['Email', 'CRM', 'SMS', 'Stripe'],
+      connects: ['Gmail / Outlook', 'SMS', 'Google Sheets', 'a CRM'],
       start: 'Fixed price, agreed on the free call. Demo before you pay.'
     },
     'ask-review': {
       title: 'Review Agent',
       query: 'Ask every customer for a review',
-      trigger: 'A service job, appointment, or order is marked complete.',
-      handsOff: 'Customer notes any complaint, issue, or negative feedback.',
+      trigger: 'A service job or appointment is marked complete.',
+      handsOff: 'A customer replies unhappy or notes an issue.',
       steps: [
-        'Detects completed job or customer visit in your system',
-        'Sends a friendly satisfaction text within a calibrated window',
-        'Directs customers to Google Review page with a 1-tap link',
-        'Routes any negative feedback directly to you before it goes public'
+        'Detects completed job in your calendar or job sheet',
+        'Sends a friendly text asking how the job went',
+        'Directs customers to your Google Review page with a 1-tap link',
+        'Routes any negative feedback privately to you'
       ],
-      connects: ['Google Business', 'SMS', 'CRM'],
+      connects: ['Google Business', 'SMS', 'Google Sheets'],
       start: 'Fixed price, agreed on the free call. Demo before you pay.'
     },
-    'match-invoices': {
-      title: 'Invoice Processor',
-      query: 'Match invoices to purchase orders',
-      trigger: 'An invoice or payment record arrives in AP inbox.',
-      handsOff: "Amounts don't match, or the vendor is new.",
+    'missed-call': {
+      title: 'Front Desk Agent',
+      query: 'Text back missed calls',
+      trigger: 'An incoming phone call goes unanswered.',
+      handsOff: 'The caller asks for something unusual or sounds upset.',
       steps: [
-        'Reads every line item from incoming PDF or vendor portal',
-        'Matches it to the purchase order or ERP ledger',
-        'Flags variance exceeding $1.00 or unmatched line items',
-        'Prepares clean reconciliation bundle for Controller approval'
+        'Detects the missed call within seconds',
+        'Sends a polite text with a link to book or reply',
+        'Collects the caller’s name, address, and job details',
+        'Passes the summary straight to your phone'
       ],
-      connects: ['Email', 'Accounting', 'Google Sheets'],
-      start: 'Fixed price, agreed on the free call. Demo before you pay.'
-    },
-    'resolve-ticket': {
-      title: 'Ticket Resolver',
-      query: 'Resolve refund and order-status tickets',
-      trigger: 'A customer files a support ticket regarding order status or return.',
-      handsOff: 'Refunds exceeding threshold, or angry sentiment.',
-      steps: [
-        'Parses order ID and fetches real-time carrier delivery status',
-        'Validates return window and policy condition',
-        'Automatically triggers refund if order is within policy rules',
-        'Drafts empathetic response and requests supervisor sign-off for exceptions'
-      ],
-      connects: ['Zendesk', 'Shopify', 'Stripe', 'Gorgias'],
-      start: 'Fixed price, agreed on the free call. Demo before you pay.'
-    },
-    'monday-slack': {
-      title: 'Reporting Agent',
-      query: 'Send the Monday numbers to Slack',
-      trigger: 'Scheduled execution every Monday at 07:30 AM EST.',
-      handsOff: 'Metric anomaly detected (>25% weekly drop in core KPIs).',
-      steps: [
-        'Queries transactional DB, Google Analytics, and Stripe revenue feed',
-        'Calculates WoW changes in MRR, gross churn, and active users',
-        'Synthesizes top 3 positive drivers and top 2 operational bottlenecks',
-        'Publishes executive visual summary card directly to #leadership'
-      ],
-      connects: ['Postgres', 'Stripe', 'Slack', 'Metabase'],
+      connects: ['Phone / SMS', 'Calendar', 'WhatsApp'],
       start: 'Fixed price, agreed on the free call. Demo before you pay.'
     }
   };
@@ -268,19 +247,42 @@ document.addEventListener('DOMContentLoaded', () => {
         openSketchModal({
           title: query.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Agent',
           query: query,
-          trigger: `New event or batch trigger matching '${query}' in your workspace.`,
-          handsOff: 'Edge cases, unauthorized spend thresholds, or unexpected input schemas.',
+          trigger: `A new message, call, or form matching '${query}' arrives.`,
+          handsOff: 'An emergency, a complaint, or anything outside the rules you approved.',
           steps: [
-            `Ingests raw inputs and standardizes data structures for ${query}`,
-            'Executes deterministic policy rules and checks internal data models',
-            'Prepares verified execution payload and logs audit reasoning',
-            'Hands off ambiguous cases to human team before committing actions'
+            `Reads the incoming request details for ${query}`,
+            'Checks your approved replies, schedule, and price rules',
+            'Prepares the message or booking link for the customer',
+            'Hands off to you on your phone when a person needs to step in'
           ],
-          connects: ['Your Cloud', 'Custom API', 'Slack'],
+          connects: ['Gmail / Outlook', 'SMS / WhatsApp', 'Calendar'],
           start: 'Fixed price, agreed on the free call. Demo before you pay.'
         });
       }
     });
+
+    // Rotate hero sketch input prompt when user hasn't edited it manually
+    const sketchPrompts = [
+      'Reply to every new enquiry',
+      'Follow up on every quote',
+      'Ask customers for a review',
+      'Text back missed calls'
+    ];
+    let sketchPromptIdx = 0;
+    let userEditedSketchInput = false;
+
+    heroSketchInput.addEventListener('input', () => {
+      userEditedSketchInput = true;
+    });
+
+    setInterval(() => {
+      sketchPromptIdx = (sketchPromptIdx + 1) % sketchPrompts.length;
+      const nextText = sketchPrompts[sketchPromptIdx];
+      heroSketchInput.setAttribute('placeholder', nextText);
+      if (!userEditedSketchInput && document.activeElement !== heroSketchInput) {
+        heroSketchInput.value = nextText;
+      }
+    }, 3200);
 
     heroSketchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -299,278 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
       heroSketchInput.select();
     });
   }
-
-  // ========================================================
-  // 4. "WHAT WE BUILD" MATRIX DIRECTORY
-  // ========================================================
-  const matrixTabs = document.querySelectorAll('.matrix-tab-btn');
-  const matrixContainer = document.getElementById('matrix-cards-container');
-
-  const agentsDatabase = {
-    sales: [
-      {
-        name: 'Lead Responder',
-        desc: 'Researches every inbound lead, scores it against your ideal customer and drafts a hyper-personalized response.',
-        tools: ['HubSpot', 'Gmail', 'Clearbit'],
-        asks: 'Asks a person when account size > 500 or budget is unconfirmed.'
-      },
-      {
-        name: 'Meeting Prepper',
-        desc: 'Sends your rep a one-page brief before each call: who they are, what changed, past tickets and talking points.',
-        tools: ['Calendar', 'LinkedIn', 'Slack'],
-        asks: 'Asks a person when conflicting relationship records are found.'
-      },
-      {
-        name: 'Follow-up Closer',
-        desc: 'Turns call notes and recordings into CRM updates, next steps, contracts and follow-up emails so nothing drops.',
-        tools: ['Gong', 'Salesforce', 'DocuSign'],
-        asks: 'Asks a person before sending any revised price quotes.'
-      }
-    ],
-    support: [
-      {
-        name: 'Ticket Resolver',
-        desc: 'Handles routine order tracking, account questions, password resets and address changes across chat and email.',
-        tools: ['Zendesk', 'Shopify', 'Klaviyo'],
-        asks: 'Asks a person when customer sentiment drops or refund > $50.'
-      },
-      {
-        name: 'Dispute Handler',
-        desc: 'Reviews chargeback notifications, gathers delivery proofs and evidence logs, and drafts bank responses.',
-        tools: ['Stripe', 'FedEx', 'Email'],
-        asks: 'Asks a person when dispute amount exceeds standard authorization.'
-      },
-      {
-        name: 'Feedback Synthesizer',
-        desc: 'Categorizes every customer complaint into product feature requests and reports weekly clusters to engineering.',
-        tools: ['Intercom', 'Linear', 'Notion'],
-        asks: 'Asks a person when severe security or downtime reports emerge.'
-      }
-    ],
-    operations: [
-      {
-        name: 'Reporting Agent',
-        desc: 'Queries databases and third-party dashboards, calculates week-over-week deltas, and delivers Monday morning briefs.',
-        tools: ['Postgres', 'Stripe', 'Slack'],
-        asks: 'Asks a person when variance exceeds 20% compared to forecast.'
-      },
-      {
-        name: 'Vendor Onboarder',
-        desc: 'Collects W-9s, NDAs, security questionnaires, and bank verification details into compliance records.',
-        tools: ['Airtable', 'DocuSign', 'Drive'],
-        asks: 'Asks a person when security certificate fails automated audit.'
-      },
-      {
-        name: 'Inventory Balancer',
-        desc: 'Monitors regional fulfillment centers, projects restock dates based on velocity, and drafts POs for low stock.',
-        tools: ['ShipBob', 'ERP', 'Excel'],
-        asks: 'Asks a person before releasing batch payment to suppliers.'
-      }
-    ],
-    finance: [
-      {
-        name: 'Invoice Processor',
-        desc: 'Reads every line from incoming invoices, checks them against purchase orders, and pre-populates the ledger.',
-        tools: ['Sheets', 'Accounting', 'Email'],
-        asks: "Asks a person when amounts don't match or a vendor is new."
-      },
-      {
-        name: 'Billing Reconciler',
-        desc: 'Matches incoming wire receipts and Stripe transactions to customer contracts and flags unearned revenue.',
-        tools: ['Payments', 'QuickBooks', 'Bank API'],
-        asks: 'Asks a person when a customer disputes or asks for custom terms.'
-      },
-      {
-        name: 'Expense Auditor',
-        desc: 'Reviews receipts submitted on corporate cards against company travel policies and flags duplicates or overages.',
-        tools: ['Ramp', 'Brex', 'Slack'],
-        asks: "Asks a person when any transaction doesn't reconcile."
-      }
-    ]
-  };
-
-  // ========================================================
-  // DEMO TIMELINE STEPS FOR "WHAT WE BUILD" AGENT CARDS
-  // Keyed by agent name.
-  // To edit or add steps for any agent, update its entry below.
-  // Supported roles: 'Trigger', 'Agent', 'Person', 'Result'
-  // ========================================================
-  const agentDemoSteps = {
-    'Lead Responder': [
-      { role: 'Trigger', text: 'New inbound lead inquiry submitted through website form.' },
-      { role: 'Agent', text: 'Enriches lead profile and checks qualification criteria.' },
-      { role: 'Agent', text: 'Account size exceeds 500 threshold with unconfirmed budget.' },
-      { role: 'Person', text: 'Flagged for account executive review before sending reply.' },
-      { role: 'Result', text: 'Lead briefing and drafted response sent to rep.' }
-    ],
-    'Meeting Prepper': [
-      { role: 'Trigger', text: 'Discovery call scheduled on the calendar for tomorrow morning.' },
-      { role: 'Agent', text: 'Pulls attendee profile, interaction history, and past support tickets.' },
-      { role: 'Agent', text: 'Conflicting account contact records detected across CRM entries.' },
-      { role: 'Person', text: 'Requests rep confirmation on primary account stakeholder.' },
-      { role: 'Result', text: 'One-page pre-call brief delivered to rep in Slack.' }
-    ],
-    'Follow-up Closer': [
-      { role: 'Trigger', text: 'Sales call recording completed and uploaded.' },
-      { role: 'Agent', text: 'Extracts action items, updates deal stage, and drafts follow-up email.' },
-      { role: 'Agent', text: 'Prospect requested custom pricing terms during call.' },
-      { role: 'Person', text: 'Prompts rep to approve revised pricing before sending.' },
-      { role: 'Result', text: 'Call summary logged and approved follow-up email queued.' }
-    ],
-    'Ticket Resolver': [
-      { role: 'Trigger', text: 'Support ticket received asking for order tracking update.' },
-      { role: 'Agent', text: 'Locates shipping carrier tracking details and verifies order status.' },
-      { role: 'Trigger', text: 'Customer replies requesting a refund exceeding $50 threshold.' },
-      { role: 'Person', text: 'Routes ticket to support manager for manual refund authorization.' },
-      { role: 'Result', text: 'Tracking status sent; refund request queued for operator.' }
-    ],
-    'Dispute Handler': [
-      { role: 'Trigger', text: 'Chargeback notification received from payment processor.' },
-      { role: 'Agent', text: 'Compiles signed delivery proof, order logs, and customer history.' },
-      { role: 'Agent', text: 'Disputed charge amount exceeds standard authorization threshold.' },
-      { role: 'Person', text: 'Notifies finance lead to review drafted contest response.' },
-      { role: 'Result', text: 'Evidence package prepared and awaiting final confirmation.' }
-    ],
-    'Feedback Synthesizer': [
-      { role: 'Trigger', text: 'Incoming customer feedback and survey responses received.' },
-      { role: 'Agent', text: 'Categorizes comments into product feature buckets and logs clusters.' },
-      { role: 'Trigger', text: 'Critical keyword indicates potential service outage.' },
-      { role: 'Person', text: 'Immediately alerts on-call engineering lead.' },
-      { role: 'Result', text: 'Weekly summary updated and urgent report flagged.' }
-    ],
-    'Reporting Agent': [
-      { role: 'Trigger', text: 'Weekly scheduled reporting run initiated.' },
-      { role: 'Agent', text: 'Queries database metrics and computes week-over-week deltas.' },
-      { role: 'Agent', text: 'Metric discrepancy exceeds 20% compared to forecast baseline.' },
-      { role: 'Person', text: 'Requests operator validation before dispatching brief.' },
-      { role: 'Result', text: 'Validated weekly report posted to operations channel.' }
-    ],
-    'Vendor Onboarder': [
-      { role: 'Trigger', text: 'New vendor intake record created in database.' },
-      { role: 'Agent', text: 'Sends onboarding packet and tracks required compliance forms.' },
-      { role: 'Agent', text: 'Uploaded security certificate fails automated audit check.' },
-      { role: 'Person', text: 'Alerts compliance officer to inspect vendor documentation.' },
-      { role: 'Result', text: 'Verified documents archived and exception flagged.' }
-    ],
-    'Inventory Balancer': [
-      { role: 'Trigger', text: 'Daily warehouse inventory sync completes.' },
-      { role: 'Agent', text: 'Calculates restock dates based on recent fulfillment velocity.' },
-      { role: 'Agent', text: 'Drafts replenishment purchase order for low-stock items.' },
-      { role: 'Person', text: 'Hands off purchase order to operations manager for payment release.' },
-      { role: 'Result', text: 'Restock PO drafted and queued for approval.' }
-    ],
-    'Invoice Processor': [
-      { role: 'Trigger', text: 'New vendor invoice arrives via accounting inbox.' },
-      { role: 'Agent', text: 'Extracts line items, totals, and matched purchase order number.' },
-      { role: 'Agent', text: 'Invoice total does not match approved purchase order record.' },
-      { role: 'Person', text: 'Flags line discrepancy for controller review.' },
-      { role: 'Result', text: 'Audit note attached and pre-filled entry held for approval.' }
-    ],
-    'Billing Reconciler': [
-      { role: 'Trigger', text: 'Daily bank deposit feed connects and syncs transactions.' },
-      { role: 'Agent', text: 'Matches payment records to active customer contract billing schedules.' },
-      { role: 'Trigger', text: 'Customer payment note requests custom settlement schedule.' },
-      { role: 'Person', text: 'Alerts billing manager to review requested contract adjustment.' },
-      { role: 'Result', text: 'Matched accounts reconciled and disputed entry routed to person.' }
-    ],
-    'Expense Auditor': [
-      { role: 'Trigger', text: 'Corporate card receipt uploaded by employee.' },
-      { role: 'Agent', text: 'Matches receipt amount, merchant category, and expense policy.' },
-      { role: 'Agent', text: 'Submitted transaction receipt does not reconcile with card statement.' },
-      { role: 'Person', text: 'Requests employee clarification and controller sign-off.' },
-      { role: 'Result', text: 'Policy-compliant expenses approved; unverified charge flagged.' }
-    ]
-  };
-
-  function openAgentCardModal(agentName, cat) {
-    if (!agentsDatabase[cat]) return;
-    const agent = agentsDatabase[cat].find(a => a.name === agentName);
-    if (!agent) return;
-    const steps = agentDemoSteps[agentName] || [];
-    openSharedDemoModal({
-      title: agent.name,
-      category: cat.toUpperCase(),
-      desc: agent.desc,
-      tools: agent.tools,
-      rule: agent.asks,
-      steps: steps,
-      channel: `${agent.name} Simulation`
-    });
-  }
-
-  function renderAgents(cat) {
-    if (!matrixContainer || !agentsDatabase[cat]) return;
-    const cards = agentsDatabase[cat];
-    matrixContainer.innerHTML = cards.map(c => `
-      <div class="agent-dir-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${c.name} - See how it works" data-agent="${c.name}" data-cat="${cat}">
-        <div>
-          <h3 class="card-agent-name">${c.name}</h3>
-          <p class="card-agent-desc">${c.desc}</p>
-        </div>
-        <div class="card-bottom-meta">
-          <div class="tools-group">
-            <span>TOOLS:</span>
-            ${c.tools.map(t => `<span class="tool-chip">${t}</span>`).join('')}
-          </div>
-          <div class="asks-rule-box">
-            <strong>Rule:</strong> ${c.asks}
-          </div>
-          <div class="card-action-link-wrap">
-            <span class="card-see-link">See how it works &rarr;</span>
-          </div>
-        </div>
-      </div>
-    `).join('');
-
-    const cardEls = matrixContainer.querySelectorAll('.agent-dir-card');
-    cardEls.forEach(card => {
-      let isDragging = false;
-      let startX = 0;
-      let startY = 0;
-
-      card.addEventListener('pointerdown', (e) => {
-        startX = e.clientX;
-        startY = e.clientY;
-        isDragging = false;
-      });
-
-      card.addEventListener('pointermove', (e) => {
-        if (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8) {
-          isDragging = true;
-        }
-      });
-
-      card.addEventListener('click', (e) => {
-        if (isDragging) {
-          e.preventDefault();
-          return;
-        }
-        const agentName = card.getAttribute('data-agent');
-        const agentCat = card.getAttribute('data-cat');
-        openAgentCardModal(agentName, agentCat);
-      });
-
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const agentName = card.getAttribute('data-agent');
-          const agentCat = card.getAttribute('data-cat');
-          openAgentCardModal(agentName, agentCat);
-        }
-      });
-    });
-  }
-
-  matrixTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      matrixTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      renderAgents(tab.getAttribute('data-cat'));
-    });
-  });
-
-  // Render initial tab (sales)
-  renderAgents('sales');
 
   // ========================================================
   // 5. "SEE ONE WORK" (Interactive Live Terminal)
@@ -1080,10 +810,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     'whatsapp-booking': {
-      title: 'WhatsApp booking',
+      title: 'Text-message booking (SMS or WhatsApp)',
       desc: 'Customers pick a time in chat and get a confirmation and a reminder.',
       rule: 'they need a reschedule or special request outside your booking rules.',
-      channel: 'WhatsApp Automation',
+      channel: 'Text-Message Booking',
       steps: [
         { role: 'Customer', text: 'Are you free Friday?' },
         { role: 'Agent', text: 'Yes! I have 10:00, 1:00 and 3:00. Which suits you?' },
