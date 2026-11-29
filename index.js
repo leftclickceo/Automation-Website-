@@ -63,6 +63,48 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalStartText = document.getElementById('modal-start-text');
 
   const sketchPlaybook = {
+    'reply-lead': {
+      title: 'Lead Responder',
+      query: 'Reply to every new enquiry within a minute',
+      trigger: 'A new enquiry or contact form submission occurs.',
+      handsOff: 'Complex custom requirements or high-priority enterprise accounts.',
+      steps: [
+        'Enriches company and contact details within 45 seconds',
+        'Validates enquiry details against approved rules',
+        'Drafts tailored response addressing their specific request',
+        'Routes booking link or alerts your phone with lead brief'
+      ],
+      connects: ['HubSpot', 'SMS', 'Slack', 'Gmail'],
+      start: 'Fixed price, agreed on the free call. Demo before you pay.'
+    },
+    'follow-quote': {
+      title: 'Quote Agent',
+      query: 'Follow up on every quote automatically',
+      trigger: 'A quote has been delivered with no customer response after 48 hours.',
+      handsOff: 'The customer requests custom discounts, changes, or sounds hesitant.',
+      steps: [
+        'Monitors active quotes and delivery status',
+        'Sends friendly, automated follow-up via email or SMS',
+        'Answers common questions about quote items using approved price rules',
+        'Notifies you immediately when the customer approves or has questions'
+      ],
+      connects: ['Email', 'CRM', 'SMS', 'Stripe'],
+      start: 'Fixed price, agreed on the free call. Demo before you pay.'
+    },
+    'ask-review': {
+      title: 'Review Agent',
+      query: 'Ask every happy customer for a review',
+      trigger: 'A service job, appointment, or order is marked complete.',
+      handsOff: 'Customer notes any complaint, issue, or negative feedback.',
+      steps: [
+        'Detects completed job or customer visit in your system',
+        'Sends a friendly satisfaction text within a calibrated window',
+        'Directs happy customers to Google Review page with a 1-tap link',
+        'Routes any negative feedback directly to you before it goes public'
+      ],
+      connects: ['Google Business', 'SMS', 'CRM'],
+      start: 'Fixed price, agreed on the free call. Demo before you pay.'
+    },
     'match-invoices': {
       title: 'Invoice Processor',
       query: 'Match invoices to purchase orders',
@@ -75,35 +117,21 @@ document.addEventListener('DOMContentLoaded', () => {
         'Prepares clean reconciliation bundle for Controller approval'
       ],
       connects: ['Email', 'Accounting', 'Google Sheets'],
-      start: 'A Build, from $6,000 fixed. We confirm scope on a free call.'
-    },
-    'reply-lead': {
-      title: 'Lead Responder',
-      query: 'Reply to every new lead within a minute',
-      trigger: 'A new demo request or contact form submission occurs.',
-      handsOff: 'Enterprise accounts over 500 employees, or custom enterprise terms.',
-      steps: [
-        'Enriches company headcount, funding, and tech stack in 45s',
-        'Scores fit against ideal customer profile (ICP)',
-        'Drafts highly customized response addressing their specific stack',
-        'Routes calendar invite or alerts account executive with call brief'
-      ],
-      connects: ['HubSpot', 'Clearbit', 'Slack', 'Gmail'],
-      start: 'A Build, from $6,000 fixed. We confirm scope on a free call.'
+      start: 'Fixed price, agreed on the free call. Demo before you pay.'
     },
     'resolve-ticket': {
       title: 'Ticket Resolver',
       query: 'Resolve refund and order-status tickets',
       trigger: 'A customer files a support ticket regarding order status or return.',
-      handsOff: 'Refunds exceeding $50, or angry sentiment score > 0.85.',
+      handsOff: 'Refunds exceeding threshold, or angry sentiment.',
       steps: [
         'Parses order ID and fetches real-time carrier delivery status',
-        'Validates 30-day return window and inventory condition',
-        'Automatically triggers refund if order is within policy (<$50)',
+        'Validates return window and policy condition',
+        'Automatically triggers refund if order is within policy rules',
         'Drafts empathetic response and requests supervisor sign-off for exceptions'
       ],
       connects: ['Zendesk', 'Shopify', 'Stripe', 'Gorgias'],
-      start: 'A Build, from $6,000 fixed. We confirm scope on a free call.'
+      start: 'Fixed price, agreed on the free call. Demo before you pay.'
     },
     'monday-slack': {
       title: 'Reporting Agent',
@@ -117,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Publishes executive visual summary card directly to #leadership'
       ],
       connects: ['Postgres', 'Stripe', 'Slack', 'Metabase'],
-      start: 'A Build, from $6,000 fixed. We confirm scope on a free call.'
+      start: 'Fixed price, agreed on the free call. Demo before you pay.'
     }
   };
 
