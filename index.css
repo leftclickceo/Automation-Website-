@@ -1631,6 +1631,7 @@ button {
 .tier-price-row {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 24px;
 }
@@ -1641,10 +1642,11 @@ button {
 }
 
 .tier-price {
-  font-size: 2.25rem;
+  font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #111111;
+  white-space: nowrap;
 }
 
 .tier-cycle {
@@ -1782,11 +1784,15 @@ button {
   color: #888888;
 }
 
+.pricing-section {
+  padding-bottom: 56px;
+}
+
 /* ========================================================
    FAQ SECTION
    ======================================================== */
 .faq-container {
-  max-width: 840px;
+  max-width: var(--container-max);
 }
 
 .faq-accordion-list {
@@ -2585,9 +2591,9 @@ button {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   padding: 28px 24px;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
@@ -2619,6 +2625,11 @@ button {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex: 1;
+}
+
+.local-demo-btn {
+  margin-top: auto;
 }
 
 .local-card-rule-row {
@@ -3028,7 +3039,7 @@ button {
    ABOUT SECTION
    ======================================================== */
 .about-section {
-  padding: 96px 0;
+  padding: 56px 0;
   border-top: 1px solid var(--border-light);
 }
 
@@ -3098,6 +3109,44 @@ button {
   color: #444444;
   line-height: 1.65;
   max-width: 680px;
+}
+
+.about-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.about-link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--transition-fast);
+}
+
+.about-link:hover {
+  color: var(--accent-red);
+}
+
+.fit-error-message {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.fit-error-message a {
+  color: #991b1b;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 @media (max-width: 768px) {

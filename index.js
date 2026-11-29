@@ -3,13 +3,59 @@
  * Exactly matching the behavior and UX demonstrated in the preview
  */
 
+// ========================================================
+// SITE CONFIGURATION (Single config for contact & booking)
+// - linkedinUrl / contactEmail: shown in About section only when filled.
+// - bookingFormEndpoint: POST endpoint (e.g. Formspree, Web3Forms, or backend API)
+//   for the fit-call booking form. If empty and contactEmail is set,
+//   FormSubmit AJAX (https://formsubmit.co/ajax/<contactEmail>) is used.
+// ========================================================
+const siteConfig = {
+  linkedinUrl: '',
+  contactEmail: '',
+  bookingFormEndpoint: ''
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+
+  // Smooth scroll to top on brand logo click
+  document.querySelectorAll('.brand-logo').forEach(logo => {
+    logo.addEventListener('click', (e) => {
+      const href = logo.getAttribute('href');
+      if (href === '#' || href === '#top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Render optional About links only when configured
+  const aboutLinkedinEl = document.getElementById('about-linkedin');
+  const aboutEmailEl = document.getElementById('about-email');
+  const aboutLinksContainer = document.getElementById('about-links');
+  let hasAboutLink = false;
+
+  if (aboutLinkedinEl && siteConfig.linkedinUrl.trim()) {
+    aboutLinkedinEl.href = siteConfig.linkedinUrl.trim();
+    aboutLinkedinEl.style.display = 'inline-flex';
+    hasAboutLink = true;
+  }
+  if (aboutEmailEl && siteConfig.contactEmail.trim()) {
+    const email = siteConfig.contactEmail.trim();
+    aboutEmailEl.href = `mailto:${email}`;
+    aboutEmailEl.textContent = email;
+    aboutEmailEl.style.display = 'inline-flex';
+    hasAboutLink = true;
+  }
+  if (aboutLinksContainer && hasAboutLink) {
+    aboutLinksContainer.style.display = 'flex';
+  }
 
   // ========================================================
   // 1. ROTATING HEADLINE WORD
   // ========================================================
   const rotatingWordEl = document.getElementById('rotating-word');
-  const words = ['operations', 'finance', 'sales', 'support'];
+  const words = ['enquiry', 'quote', 'follow-up', 'review'];
   let currentWordIdx = 0;
 
   if (rotatingWordEl) {
@@ -93,13 +139,13 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'ask-review': {
       title: 'Review Agent',
-      query: 'Ask every happy customer for a review',
+      query: 'Ask every customer for a review',
       trigger: 'A service job, appointment, or order is marked complete.',
       handsOff: 'Customer notes any complaint, issue, or negative feedback.',
       steps: [
         'Detects completed job or customer visit in your system',
         'Sends a friendly satisfaction text within a calibrated window',
-        'Directs happy customers to Google Review page with a 1-tap link',
+        'Directs customers to Google Review page with a 1-tap link',
         'Routes any negative feedback directly to you before it goes public'
       ],
       connects: ['Google Business', 'SMS', 'CRM'],
@@ -231,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'Hands off ambiguous cases to human team before committing actions'
           ],
           connects: ['Your Cloud', 'Custom API', 'Slack'],
-          start: 'A Build, from $6,000 fixed. We confirm scope on a free call.'
+          start: 'Fixed price, agreed on the free call. Demo before you pay.'
         });
       }
     });
@@ -535,41 +581,41 @@ document.addEventListener('DOMContentLoaded', () => {
   const replayDemoBtn = document.getElementById('replay-demo-btn');
 
   const demoTraces = {
-    lead: {
-      title: 'sales-agent',
+    'roof-enquiry': {
+      title: 'lead-responder',
       steps: [
-        { type: 'trigger', text: '[23:04:12] Webhook received: Demo form submission from sarah@vortexlogistics.com' },
-        { type: 'exec', text: '[23:04:13] Enrichment query: Vortex Logistics &middot; 340 employees &middot; Series B &middot; ERP: NetSuite' },
-        { type: 'exec', text: '[23:04:14] Scoring engine: ICP match score = 94/100 (Tier-1 Enterprise Lead)' },
-        { type: 'exec', text: '[23:04:15] Synthesized tailored response with calendar booking link and NetSuite case study.' },
-        { type: 'approval', text: '[23:04:16] Policy rule: VIP accounts (>100 FTE) require Account Executive review before send.' },
-        { type: 'action', text: 'Draft queued in Slack #sales-inbound for @Dave approval.', buttonText: 'Approve & Dispatch' }
+        { type: 'trigger', text: '[23:04:12] New website enquiry: "Need a roof leak inspection near Oak Street"' },
+        { type: 'exec', text: '[23:04:13] Reply sent within seconds asking for roof type, address, and urgency.' },
+        { type: 'exec', text: '[23:04:48] Homeowner replied: "Tile roof, leaking near chimney, 42 Oak Street."' },
+        { type: 'exec', text: '[23:04:49] Structured details logged: Name, phone, address, and issue summary.' },
+        { type: 'approval', text: '[23:04:50] Guardrail: Urgent roof leak flagged for owner review and inspection scheduling.' },
+        { type: 'action', text: 'Summary texted to owner with full details and reply link.', buttonText: 'Confirm Slot' }
       ]
     },
-    finance: {
-      title: 'finance-agent',
+    'missed-call': {
+      title: 'missed-call-text-back',
       steps: [
-        { type: 'trigger', text: '[09:12:04] Incoming invoice received: INV-88419 from CloudScale Networks ($14,250.00)' },
-        { type: 'exec', text: '[09:12:05] OCR parsing: Extracted line items, tax ID, and remittance bank details.' },
-        { type: 'exec', text: '[09:12:06] Ledger cross-check: Matching against Purchase Order #PO-2026-904' },
-        { type: 'warn', text: '[09:12:07] Notice: Remittance IBAN differs from past 3 historical payments for this vendor.' },
-        { type: 'approval', text: '[09:12:08] Policy rule: Any vendor bank account change requires Controller sign-off.' },
-        { type: 'action', text: 'Approval request generated: Flagged bank discrepancy to Controller.', buttonText: 'Verify & Release' }
+        { type: 'trigger', text: '[13:18:04] Incoming call unanswered while crew is on a roof job.' },
+        { type: 'exec', text: '[13:18:07] SMS sent automatically: "Sorry we missed your call! How can we help?"' },
+        { type: 'exec', text: '[13:18:22] Booking link included so caller can pick an inspection time.' },
+        { type: 'exec', text: '[13:19:05] Caller clicked link and picked Thursday at 10:00 am.' },
+        { type: 'approval', text: '[13:19:06] Guardrail: Any custom request or complaint hands straight off to you.' },
+        { type: 'action', text: 'Inspection tentatively held on calendar for owner confirmation.', buttonText: 'Confirm Booking' }
       ]
     },
-    support: {
-      title: 'support-agent',
+    'review-request': {
+      title: 'review-requests',
       steps: [
-        { type: 'trigger', text: '[14:28:40] Support ticket #49102: "Damaged packaging, requesting immediate $120 refund"' },
-        { type: 'exec', text: '[14:28:41] Shopify lookup: Order #8192 delivered 3 days ago. Customer LTV = $1,840.' },
-        { type: 'exec', text: '[14:28:42] Sentiment analysis: Frustrated (0.82), photo attachment inspected and verified.' },
-        { type: 'approval', text: '[14:28:43] Guardrail: Autonomous refund limit is $50.00. $120.00 exceeds limit.' },
-        { type: 'action', text: 'Pre-drafted full refund and apology credit note. Awaiting lead approval.', buttonText: 'Approve $120 Refund' }
+        { type: 'trigger', text: '[16:40:10] Job #1042 marked done in job sheet (Ridge cap repair).' },
+        { type: 'exec', text: '[16:40:12] Consent & opt-out check passed. Follow-up SMS queued.' },
+        { type: 'exec', text: '[16:40:15] SMS sent: "Thanks for choosing us! Would you leave a quick Google review? [link]"' },
+        { type: 'approval', text: '[16:45:02] Guardrail: If customer replies unhappy, message goes privately to owner only.' },
+        { type: 'action', text: 'Customer tapped review link. Status updated in job sheet.', buttonText: 'View Log' }
       ]
     }
   };
 
-  let currentScenario = 'lead';
+  let currentScenario = 'roof-enquiry';
   let traceTimer = null;
 
   function runDemoTrace(scenarioKey) {
@@ -641,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Run default trace
-  runDemoTrace('lead');
+  runDemoTrace('roof-enquiry');
 
   // ========================================================
   // 6. CONTROL POLICY SWITCHER
@@ -655,21 +701,19 @@ document.addEventListener('DOMContentLoaded', () => {
     autopilot: {
       label: 'AUTOPILOT',
       rows: [
-        { action: 'Answer order-status questions', badge: 'AGENT DOES IT', type: 'green' },
-        { action: 'Update a shipping address', badge: 'AGENT DOES IT', type: 'green' },
-        { action: 'Refund under $50', badge: 'AGENT DOES IT', type: 'green' },
-        { action: 'Refund over $50', badge: 'ASKS YOU FIRST', type: 'red' },
-        { action: 'Close an account', badge: 'ASKS YOU FIRST', type: 'red' }
+        { action: 'Reply to new enquiries', badge: 'AGENT DOES IT', type: 'green' },
+        { action: 'Send appointment reminders', badge: 'AGENT DOES IT', type: 'green' },
+        { action: 'Send a quote', badge: 'ASKS YOU FIRST', type: 'red' },
+        { action: 'Offer a discount', badge: 'ASKS YOU FIRST', type: 'red' }
       ]
     },
     approve: {
       label: 'STRICT APPROVAL',
       rows: [
-        { action: 'Answer order-status questions', badge: 'AGENT DOES IT', type: 'green' },
-        { action: 'Update a shipping address', badge: 'ASKS YOU FIRST', type: 'red' },
-        { action: 'Refund under $50', badge: 'ASKS YOU FIRST', type: 'red' },
-        { action: 'Refund over $50', badge: 'ASKS YOU FIRST', type: 'red' },
-        { action: 'Close an account', badge: 'ASKS YOU FIRST', type: 'red' }
+        { action: 'Reply to new enquiries', badge: 'ASKS YOU FIRST', type: 'red' },
+        { action: 'Send appointment reminders', badge: 'ASKS YOU FIRST', type: 'red' },
+        { action: 'Send a quote', badge: 'ASKS YOU FIRST', type: 'red' },
+        { action: 'Offer a discount', badge: 'ASKS YOU FIRST', type: 'red' }
       ]
     }
   };
@@ -716,7 +760,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const displayManualCost = document.getElementById('display-manual-cost');
   const displayHoursSaved = document.getElementById('display-hours-saved');
   const displayValueSaved = document.getElementById('display-value-saved');
-  const displayNetYearOne = document.getElementById('display-net-year-one');
 
   function updateCalculator() {
     if (!sliderPeople) return;
@@ -736,13 +779,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const manualCost = annualTotalHours * rate;
     const hoursSaved = Math.round(annualTotalHours * share);
     const valueSaved = hoursSaved * rate;
-    const fixedBuildAndRun = 24000; // $6,000 build + 12 * $1,500 run
-    const netYearOne = valueSaved - fixedBuildAndRun;
 
     displayManualCost.textContent = `$${manualCost.toLocaleString()}`;
     displayHoursSaved.textContent = hoursSaved.toLocaleString();
     displayValueSaved.textContent = `$${valueSaved.toLocaleString()}`;
-    displayNetYearOne.textContent = `$${netYearOne.toLocaleString()}`;
   }
 
   [sliderPeople, sliderHours, sliderRate, sliderShare].forEach(slider => {
@@ -785,12 +825,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultBody = document.getElementById('result-body');
 
   const fitForm = document.getElementById('fit-booking-form');
+  const fitSubmitBtn = document.getElementById('fit-submit-btn');
+  const fitErrorMessage = document.getElementById('fit-error-message');
   const fitSuccessMessage = document.getElementById('fit-success-message');
 
   function openFitModal() {
     if (!fitModal) return;
     // Close sketch modal if open
     closeSketchModal();
+    if (fitForm) fitForm.classList.remove('hidden');
+    if (fitSuccessMessage) fitSuccessMessage.classList.add('hidden');
+    if (fitErrorMessage) {
+      fitErrorMessage.classList.add('hidden');
+      fitErrorMessage.textContent = '';
+    }
     fitModal.classList.add('open');
     fitModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -887,12 +935,12 @@ document.addEventListener('DOMContentLoaded', () => {
         resultBadge.textContent = 'PROBABLY NOT YET';
         resultBadge.className = 'result-badge-red';
         resultTitle.textContent = 'An agent may not pay back here.';
-        resultBody.textContent = 'At this volume, or with this much judgment per case, the math is often thin. Book the free call anyway and we will tell you straight.';
+        resultBody.textContent = 'At this volume, or with this much judgment per case, the math is often thin. Book the free call anyway and I will tell you straight.';
       } else {
         resultBadge.textContent = 'HIGH ROI CANDIDATE';
         resultBadge.className = 'result-badge-red text-emerald';
-        resultTitle.textContent = 'An agent could save 25+ hours weekly here.';
-        resultBody.textContent = 'Your tool stack and volume represent an ideal candidate for deterministic guardrails. A production build typically pays back in under 45 days.';
+        resultTitle.textContent = 'An automation could save significant weekly hours here.';
+        resultBody.textContent = 'Your tool stack and volume look like a strong fit. Book the free 15-minute call and I will map the exact workflow with you.';
       }
       goToStep(4);
     });
@@ -900,12 +948,88 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (back4) back4.addEventListener('click', () => goToStep(3));
 
-  // Form submission
+  // Real Form submission (sends to configured endpoint or FormSubmit AJAX)
   if (fitForm) {
-    fitForm.addEventListener('submit', () => {
-      fitForm.classList.add('hidden');
-      if (fitSuccessMessage) {
-        fitSuccessMessage.classList.remove('hidden');
+    fitForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (fitErrorMessage) {
+        fitErrorMessage.classList.add('hidden');
+        fitErrorMessage.textContent = '';
+      }
+
+      const emailInput = document.getElementById('fit-email');
+      const nameInput = document.getElementById('fit-name');
+      const companyInput = document.getElementById('fit-company');
+
+      const email = emailInput ? emailInput.value.trim() : '';
+      const name = nameInput ? nameInput.value.trim() : '';
+      const company = companyInput ? companyInput.value.trim() : '';
+
+      const selectedWorkflows = Array.from(document.querySelectorAll('.fit-option-btn.selected'))
+        .map(btn => btn.textContent.trim());
+      const selectedVolume = document.querySelector('.fit-list-btn.selected')?.textContent.trim() || '';
+      const selectedTools = Array.from(document.querySelectorAll('.stack-chip.selected'))
+        .map(chip => chip.textContent.trim());
+
+      const explicitEndpoint = siteConfig.bookingFormEndpoint.trim();
+      const contactEmail = siteConfig.contactEmail.trim();
+      const endpoint = explicitEndpoint || (contactEmail ? `https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}` : '');
+
+      if (!endpoint) {
+        if (fitErrorMessage) {
+          fitErrorMessage.textContent = 'Form submission is not connected yet. Set bookingFormEndpoint or contactEmail in index.js to receive submissions.';
+          fitErrorMessage.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const originalBtnText = fitSubmitBtn ? fitSubmitBtn.textContent : 'Send request';
+      if (fitSubmitBtn) {
+        fitSubmitBtn.disabled = true;
+        fitSubmitBtn.textContent = 'Sending...';
+      }
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            company: company || 'Not provided',
+            workflows: selectedWorkflows.join(', ') || 'None selected',
+            weeklyHours: selectedVolume || 'Not specified',
+            tools: selectedTools.join(', ') || 'None selected',
+            assessment: resultTitle ? resultTitle.textContent : '',
+            _subject: `New 15-min call request from ${name || email}`
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || `Server returned ${response.status}`);
+        }
+
+        fitForm.classList.add('hidden');
+        if (fitSuccessMessage) {
+          fitSuccessMessage.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (fitErrorMessage) {
+          const fallbackMail = contactEmail
+            ? ` You can also email <a href="mailto:${contactEmail}">${contactEmail}</a> directly.`
+            : '';
+          fitErrorMessage.innerHTML = `Could not send your request (${err.message || 'network error'}). Please try again.${fallbackMail}`;
+          fitErrorMessage.classList.remove('hidden');
+        }
+      } finally {
+        if (fitSubmitBtn) {
+          fitSubmitBtn.disabled = false;
+          fitSubmitBtn.textContent = originalBtnText;
+        }
       }
     });
   }
@@ -975,7 +1099,7 @@ document.addEventListener('DOMContentLoaded', () => {
       channel: 'Instant Price Estimator',
       steps: [
         { role: 'Customer', text: 'How much for an AC service?' },
-        { role: 'Agent', text: "Happy to help. What's the AC model, your area, and what's the problem?" },
+        { role: 'Agent', text: "I can help with that. What's the AC model, your area, and what's the problem?" },
         { role: 'Customer', text: 'Split AC, Zone 3, not cooling' },
         { role: 'Agent', text: "Based on your price list, that's [quote amount]. Want me to book a visit?" },
         { role: 'Result', text: 'Quote sent in 2 minutes. If a job is outside the price rules, the owner approves it first.' }
@@ -983,12 +1107,12 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'review-requests': {
       title: 'Review requests',
-      desc: 'Asks happy customers for a Google review after each job.',
+      desc: 'Asks customers for a Google review after each job.',
       rule: 'a customer replies unhappy. That message goes to you privately.',
       channel: 'Reputation & Review Flow',
       steps: [
         { role: 'Trigger', text: 'Job marked done' },
-        { role: 'Agent', text: 'Thanks for choosing us! If you were happy, would you leave a quick review? [link]' },
+        { role: 'Agent', text: 'Thanks for choosing us! Would you leave a quick review? [link]' },
         { role: 'Customer', text: 'Sure, done!' },
         { role: 'Result', text: 'New 5-star Google review.' },
         { role: 'Owner', text: 'If a customer replies unhappy, the message goes only to you, not to Google.' }
