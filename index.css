@@ -3502,6 +3502,96 @@ button {
   border-color: #111111;
 }
 
+/* Full-width 7th Card Banner ("Your task here") */
+.local-biz-card-custom {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.local-biz-card-custom .local-card-desc {
+  margin-bottom: 0;
+}
+
+.custom-banner-btn {
+  flex-shrink: 0;
+}
+
+/* Hidden Spam-Trap Field */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Sketch Modal Form */
+.sketch-task-form {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sketch-form-heading {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+.sketch-form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sketch-form-row input {
+  flex: 1;
+  min-width: 160px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.sketch-success-message {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-emerald-soft);
+  color: #166534;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .local-biz-card-custom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .custom-banner-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .sketch-form-row {
+    flex-direction: column;
+  }
+  .sketch-form-row .btn-red-pill {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 992px) {
   .automate-groups-grid {
     grid-template-columns: repeat(2, 1fr);

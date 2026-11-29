@@ -3,11 +3,11 @@
  * Exactly matching the behavior and UX demonstrated in the preview
  */
 
-// Reads LINKEDIN_URL, CONTACT_EMAIL, and BOOKING_FORM_ENDPOINT from config.js
+// Reads LINKEDIN_URL, CONTACT_EMAIL, and CALENDLY_URL from config.js
 const siteConfig = {
   linkedinUrl: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.LINKEDIN_URL) ? SITE_CONFIG.LINKEDIN_URL : '',
   contactEmail: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.CONTACT_EMAIL) ? SITE_CONFIG.CONTACT_EMAIL : '',
-  bookingFormEndpoint: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.BOOKING_FORM_ENDPOINT) ? SITE_CONFIG.BOOKING_FORM_ENDPOINT : ''
+  calendlyUrl: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.CALENDLY_URL) ? SITE_CONFIG.CALENDLY_URL : ''
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -111,6 +111,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalStepsList = document.getElementById('modal-steps-list');
   const modalConnectsTags = document.getElementById('modal-connects-tags');
   const modalStartText = document.getElementById('modal-start-text');
+  const sketchTaskForm = document.getElementById('sketch-task-form');
+  const sketchSubmitBtn = document.getElementById('sketch-submit-btn');
+  const sketchErrorMessage = document.getElementById('sketch-error-message');
+  const sketchSuccessMessage = document.getElementById('sketch-success-message');
 
   function buildGenericSketch(rawTask) {
     const cleanTask = (rawTask || '').trim() || 'your repetitive task';
@@ -153,6 +157,13 @@ document.addEventListener('DOMContentLoaded', () => {
     `).join('');
 
     modalStartText.textContent = data.start;
+
+    if (sketchTaskForm) sketchTaskForm.classList.remove('hidden');
+    if (sketchSuccessMessage) sketchSuccessMessage.classList.add('hidden');
+    if (sketchErrorMessage) {
+      sketchErrorMessage.classList.add('hidden');
+      sketchErrorMessage.textContent = '';
+    }
 
     sketchModal.classList.add('open');
     sketchModal.setAttribute('aria-hidden', 'false');
@@ -211,6 +222,69 @@ document.addEventListener('DOMContentLoaded', () => {
       const query = heroSketchInput.value.trim() || 'your repetitive task';
       openSketchModal(buildGenericSketch(query));
     });
+
+    // Real backend submission for "Describe your task" modal form
+    if (sketchTaskForm) {
+      sketchTaskForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (sketchErrorMessage) {
+          sketchErrorMessage.classList.add('hidden');
+          sketchErrorMessage.textContent = '';
+        }
+
+        const nameEl = document.getElementById('sketch-name');
+        const emailEl = document.getElementById('sketch-email');
+        const honeyEl = document.getElementById('sketch-honey');
+
+        const name = nameEl ? nameEl.value.trim() : '';
+        const email = emailEl ? emailEl.value.trim() : '';
+        const _honey = honeyEl ? honeyEl.value : '';
+        const task = (modalSketchInput && modalSketchInput.value.trim()) || (modalAgentSub ? modalAgentSub.textContent : '');
+
+        const origText = sketchSubmitBtn ? sketchSubmitBtn.textContent : 'Send my task';
+        if (sketchSubmitBtn) {
+          sketchSubmitBtn.disabled = true;
+          sketchSubmitBtn.textContent = 'Sending...';
+        }
+
+        try {
+          const res = await fetch('/api/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              formType: 'task-sketch',
+              name,
+              email,
+              task,
+              _honey
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || `Server returned ${res.status}`);
+          }
+          sketchTaskForm.classList.add('hidden');
+          if (sketchSuccessMessage) sketchSuccessMessage.classList.remove('hidden');
+        } catch (err) {
+          if (sketchErrorMessage) {
+            const contactEmail = siteConfig.contactEmail.trim();
+            const fallback = contactEmail
+              ? ` You can also email <a href="mailto:${contactEmail}">${contactEmail}</a> directly.`
+              : '';
+            sketchErrorMessage.innerHTML = `Could not send your task (${err.message || 'network error'}).${fallback}`;
+            sketchErrorMessage.classList.remove('hidden');
+          }
+        } finally {
+          if (sketchSubmitBtn) {
+            sketchSubmitBtn.disabled = false;
+            sketchSubmitBtn.textContent = origText;
+          }
+        }
+      });
+    }
 
     // Rotate hero sketch input prompt when user hasn't edited it manually
     const sketchPrompts = [
@@ -536,6 +610,11 @@ document.addEventListener('DOMContentLoaded', () => {
   openFitBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
+      const calendlyUrl = siteConfig.calendlyUrl.trim();
+      if (btn.hasAttribute('data-calendly-trigger') && calendlyUrl) {
+        window.open(calendlyUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
       openFitModal();
     });
   });
@@ -629,7 +708,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (back4) back4.addEventListener('click', () => goToStep(3));
 
-  // Real Form submission (sends to configured endpoint or FormSubmit AJAX)
+  // Real Form submission (sends to /api/submit serverless backend)
   if (fitForm) {
     fitForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -641,28 +720,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const emailInput = document.getElementById('fit-email');
       const nameInput = document.getElementById('fit-name');
       const companyInput = document.getElementById('fit-company');
+      const honeyInput = document.getElementById('fit-honey');
 
       const email = emailInput ? emailInput.value.trim() : '';
       const name = nameInput ? nameInput.value.trim() : '';
       const company = companyInput ? companyInput.value.trim() : '';
+      const _honey = honeyInput ? honeyInput.value : '';
 
       const selectedWorkflows = Array.from(document.querySelectorAll('.fit-option-btn.selected'))
         .map(btn => btn.textContent.trim());
       const selectedVolume = document.querySelector('.fit-list-btn.selected')?.textContent.trim() || '';
       const selectedTools = Array.from(document.querySelectorAll('.stack-chip.selected'))
         .map(chip => chip.textContent.trim());
-
-      const explicitEndpoint = siteConfig.bookingFormEndpoint.trim();
-      const contactEmail = siteConfig.contactEmail.trim();
-      const endpoint = explicitEndpoint || (contactEmail ? `https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}` : '');
-
-      if (!endpoint) {
-        if (fitErrorMessage) {
-          fitErrorMessage.textContent = 'Form submission is not connected yet. Set bookingFormEndpoint or contactEmail in index.js to receive submissions.';
-          fitErrorMessage.classList.remove('hidden');
-        }
-        return;
-      }
 
       const originalBtnText = fitSubmitBtn ? fitSubmitBtn.textContent : 'Send request';
       if (fitSubmitBtn) {
@@ -671,27 +740,28 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        const response = await fetch(endpoint, {
+        const response = await fetch('/api/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
           body: JSON.stringify({
+            formType: 'fit-test',
             name,
             email,
-            company: company || 'Not provided',
+            company,
             workflows: selectedWorkflows.join(', ') || 'None selected',
             weeklyHours: selectedVolume || 'Not specified',
             tools: selectedTools.join(', ') || 'None selected',
             assessment: resultTitle ? resultTitle.textContent : '',
-            _subject: `New 15-min call request from ${name || email}`
+            _honey
           })
         });
 
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || data.success === 'false' || data.success === false) {
-          throw new Error(data.message || `Server returned ${response.status}`);
+        if (!response.ok || !data.ok) {
+          throw new Error(data.error || `Server returned ${response.status}`);
         }
 
         fitForm.classList.add('hidden');
@@ -700,6 +770,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } catch (err) {
         if (fitErrorMessage) {
+          const contactEmail = siteConfig.contactEmail.trim();
           const fallbackMail = contactEmail
             ? ` You can also email <a href="mailto:${contactEmail}">${contactEmail}</a> directly.`
             : '';

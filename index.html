@@ -61,7 +61,7 @@
       </nav>
 
       <div class="header-actions">
-        <button class="btn-dark-pill open-fit-modal-btn">Book a call</button>
+        <button class="btn-dark-pill open-fit-modal-btn" data-calendly-trigger="true">Book a call</button>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
           <span></span><span></span>
         </button>
@@ -79,7 +79,7 @@
     <a href="#process" class="mobile-link">Process</a>
     <a href="#pricing" class="mobile-link">Pricing</a>
     <a href="#faq" class="mobile-link">FAQ</a>
-    <button class="btn-dark-pill w-full mt-4 open-fit-modal-btn">Book a call</button>
+    <button class="btn-dark-pill w-full mt-4 open-fit-modal-btn" data-calendly-trigger="true">Book a call</button>
   </div>
 
   <main>
@@ -154,7 +154,7 @@
                 <span>Describe your task</span>
                 <span class="arrow">&rarr;</span>
               </button>
-              <button class="btn-outline-pill open-fit-modal-btn" type="button">Book a free call</button>
+              <button class="btn-outline-pill open-fit-modal-btn" type="button" data-calendly-trigger="true">Book a free call</button>
             </div>
           </div>
         </div>
@@ -403,23 +403,15 @@
             </div>
           </div>
 
-          <!-- Card 7: Your task here -->
+          <!-- Card 7: Your task here (Full-width banner) -->
           <div class="local-biz-card local-biz-card-custom">
-            <div class="local-card-top">
+            <div class="custom-banner-text">
               <h3 class="local-card-title">Your task here</h3>
               <p class="local-card-desc">Describe the repetitive task and I'll map out how to automate it.</p>
             </div>
-            <div class="local-card-meta">
-              <div class="local-card-rule-row">
-                <strong>Custom build:</strong> tailored to your tools and workflow.
-              </div>
-              <div class="local-card-rule-box">
-                <strong>Hands off when:</strong> anything falls outside the rules you approve.
-              </div>
-              <button class="btn-dark-pill w-full local-demo-btn open-sketch-modal-btn" type="button">
-                Describe your task
-              </button>
-            </div>
+            <button class="btn-dark-pill open-sketch-modal-btn custom-banner-btn" type="button">
+              Describe your task
+            </button>
           </div>
         </div>
       </div>
@@ -586,7 +578,7 @@
               <div class="step-line"></div>
             </div>
             <h3 class="step-title">Free call</h3>
-            <p class="step-desc">I look at where enquiries, quotes, or follow-ups are slipping and help you pick the one automation worth building first.</p>
+            <p class="step-desc">I look at where repetitive work is slowing you down and help you pick the one automation or agent worth building first.</p>
             <div class="step-pill">15 minutes, free</div>
           </div>
 
@@ -782,7 +774,7 @@
               tell you if the math doesn't work.
             </div>
 
-            <button class="btn-red-pill w-full mt-4 open-fit-modal-btn">
+            <button class="btn-red-pill w-full mt-4 open-fit-modal-btn" data-calendly-trigger="true">
               <span>Check this on a free call</span>
             </button>
           </div>
@@ -820,7 +812,7 @@
                 <span class="tier-price">Free</span>
                 <span class="tier-cycle">15 minutes</span>
               </div>
-              <button class="btn-outline-pill open-fit-modal-btn">Book my free call</button>
+              <button class="btn-outline-pill open-fit-modal-btn" data-calendly-trigger="true">Book my free call</button>
             </div>
             <div class="card-right-specs">
               <div class="spec-row">
@@ -852,13 +844,12 @@
                 <span class="tier-price text-white">Fixed price</span>
                 <span class="tier-cycle text-white-dim">quoted after the free call</span>
               </div>
-              <button class="btn-red-pill w-full open-fit-modal-btn">Ask about a build</button>
+              <button class="btn-red-pill w-full open-fit-modal-btn" data-calendly-trigger="true">Ask about a build</button>
             </div>
             <div class="card-right-specs">
               <div class="spec-row">
                 <span class="spec-label text-white-dim">SCOPE</span>
-                <span class="spec-detail text-white">One automation, like missed-call text-back or text-message booking (SMS or WhatsApp),
-                  connected to the tools you already use.</span>
+                <span class="spec-detail text-white">One automation or AI agent, like missed-call text-back or a quote assistant, connected to the tools you already use.</span>
               </div>
               <div class="spec-row">
                 <span class="spec-label text-white-dim">TIMELINE</span>
@@ -885,7 +876,7 @@
                 <span class="tier-price">Monthly price</span>
                 <span class="tier-cycle">quoted after the free call</span>
               </div>
-              <button class="btn-outline-pill open-fit-modal-btn">Ask about monthly support</button>
+              <button class="btn-outline-pill open-fit-modal-btn" data-calendly-trigger="true">Ask about monthly support</button>
             </div>
             <div class="card-right-specs">
               <div class="spec-row">
@@ -1106,7 +1097,7 @@
             <span>Describe your task</span>
             <span class="arrow">&rarr;</span>
           </button>
-          <button class="btn-outline-light-pill open-fit-modal-btn" type="button">
+          <button class="btn-outline-light-pill open-fit-modal-btn" type="button" data-calendly-trigger="true">
             Book a free call
           </button>
         </div>
@@ -1130,7 +1121,7 @@
           </span>
           <span class="footer-brand-name">Leftclickceo</span>
         </div>
-        <p class="footer-tagline">Automations for local businesses.</p>
+        <p class="footer-tagline">Custom AI automations and agents.</p>
       </div>
 
       <div class="footer-links-grid">
@@ -1147,7 +1138,7 @@
           <a href="#calculator" class="footer-link">ROI Calculator</a>
           <a href="#pricing" class="footer-link">Pricing</a>
           <a href="#faq" class="footer-link">FAQ</a>
-          <button class="footer-link-btn open-fit-modal-btn">Book a Free Call</button>
+          <button class="footer-link-btn open-fit-modal-btn" data-calendly-trigger="true">Book a Free Call</button>
           <a href="#" id="footer-email-link" class="footer-link" style="display: none;">Contact</a>
         </div>
         <div class="footer-col">
@@ -1219,6 +1210,20 @@
           <span class="quad-label">WHERE TO START</span>
           <p class="quad-text" id="modal-start-text">Fixed price, agreed on the free call. Demo before you pay.</p>
         </div>
+      </div>
+
+      <form id="sketch-task-form" class="sketch-task-form" onsubmit="return false;">
+        <p class="sketch-form-heading">Want me to build this for your business? Send your task:</p>
+        <input type="text" name="_honey" id="sketch-honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="sketch-form-row">
+          <input type="text" id="sketch-name" required placeholder="Your name" aria-label="Your name" />
+          <input type="email" id="sketch-email" required placeholder="Your email" aria-label="Your email" />
+          <button type="submit" class="btn-red-pill" id="sketch-submit-btn">Send my task</button>
+        </div>
+        <div class="fit-error-message hidden" id="sketch-error-message" role="alert"></div>
+      </form>
+      <div class="sketch-success-message hidden" id="sketch-success-message">
+        Thanks, I've got your details. I'll email you to arrange a time.
       </div>
 
       <div class="modal-card-footer">
@@ -1368,6 +1373,7 @@
           </div>
 
           <form id="fit-booking-form" class="fit-form-grid" onsubmit="return false;">
+            <input type="text" name="_honey" id="fit-honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="form-row">
               <div class="form-group flex-1">
                 <label for="fit-email">Work email</label>
@@ -1394,7 +1400,7 @@
           <div class="fit-success-message hidden" id="fit-success-message">
             <div class="success-icon-wrap">&check;</div>
             <h4>Request sent!</h4>
-            <p>I've received your details and workflow notes by email.</p>
+            <p>Thanks, I've got your details. I'll email you to arrange a time.</p>
           </div>
         </div>
       </div>
@@ -1459,7 +1465,7 @@
 
       <!-- 7. Bottom CTA Button -->
       <div class="modal-cta-row">
-        <button class="btn-red-pill w-full open-fit-modal-btn" id="modal-book-call-btn" type="button">
+        <button class="btn-red-pill w-full open-fit-modal-btn" id="modal-book-call-btn" type="button" data-calendly-trigger="true">
           Want something like this? Book a free call &rarr;
         </button>
       </div>
