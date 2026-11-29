@@ -392,7 +392,7 @@ button {
 .hero-container {
   position: relative;
   z-index: 10;
-  max-width: 820px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -424,9 +424,9 @@ button {
 
 /* Hero Headline */
 .hero-title {
-  font-size: 3.75rem;
+  font-size: 3.35rem;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.04em;
   color: #111111;
   margin-bottom: 20px;
@@ -3434,6 +3434,7 @@ button {
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-top: 28px;
+  align-items: stretch;
 }
 
 .vs-card {
@@ -3442,6 +3443,20 @@ button {
   border-radius: var(--radius-lg);
   padding: 28px 24px;
   box-shadow: var(--shadow-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.vs-examples-list {
+  margin-top: 14px;
+}
+
+.sketch-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .vs-card-title {
@@ -3547,7 +3562,26 @@ button {
     gap: 12px;
   }
 
-  .sketch-card-footer .btn-red-pill {
+  .sketch-card-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sketch-card-actions .btn-red-pill,
+  .sketch-card-actions .btn-outline-pill,
+  .btn-red-pill,
+  .btn-dark-pill,
+  .btn-outline-pill,
+  .btn-outline-light-pill,
+  .pill-chip,
+  .fit-option-btn,
+  .fit-list-btn,
+  .stack-chip {
+    min-height: 44px;
+  }
+
+  .sketch-card-footer .btn-red-pill,
+  .sketch-card-footer .btn-outline-pill {
     width: 100%;
     justify-content: center;
   }

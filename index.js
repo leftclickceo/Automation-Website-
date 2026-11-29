@@ -3,17 +3,11 @@
  * Exactly matching the behavior and UX demonstrated in the preview
  */
 
-// ========================================================
-// SITE CONFIGURATION (Single config for contact & booking)
-// - linkedinUrl / contactEmail: shown in About section only when filled.
-// - bookingFormEndpoint: POST endpoint (e.g. Formspree, Web3Forms, or backend API)
-//   for the fit-call booking form. If empty and contactEmail is set,
-//   FormSubmit AJAX (https://formsubmit.co/ajax/<contactEmail>) is used.
-// ========================================================
+// Reads LINKEDIN_URL, CONTACT_EMAIL, and BOOKING_FORM_ENDPOINT from config.js
 const siteConfig = {
-  linkedinUrl: '',
-  contactEmail: '',
-  bookingFormEndpoint: ''
+  linkedinUrl: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.LINKEDIN_URL) ? SITE_CONFIG.LINKEDIN_URL : '',
+  contactEmail: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.CONTACT_EMAIL) ? SITE_CONFIG.CONTACT_EMAIL : '',
+  bookingFormEndpoint: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.BOOKING_FORM_ENDPOINT) ? SITE_CONFIG.BOOKING_FORM_ENDPOINT : ''
 };
 
 document.addEventListener('DOMContentLoaded', () => {

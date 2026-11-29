@@ -7,6 +7,8 @@
   <title>Leftclickceo | AI automations for local businesses</title>
   <meta name="description"
     content="Leftclickceo | AI automations for local businesses" />
+  <meta property="og:title" content="Leftclickceo | AI automations for local businesses" />
+  <meta property="og:description" content="Leftclickceo | AI automations for local businesses" />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -130,7 +132,7 @@
         <!-- Giant Rotating Headline -->
         <h1 class="hero-title">
           Custom AI automations and agents<br />
-          <span class="hero-title-sub">that take over your repetitive <span class="rotating-word" id="rotating-word">follow-up</span>
+          <span class="hero-title-sub">that take over your <span class="rotating-word" id="rotating-word">follow-up</span>
             work.</span>
         </h1>
 
@@ -147,15 +149,14 @@
           </div>
           <div class="sketch-card-footer">
             <span class="sketch-label-sub">GET A ROUGH AUTOMATION SKETCH</span>
-            <button class="btn-red-pill" id="hero-sketch-btn" type="button">
-              <span>Describe your task</span>
-              <span class="arrow">&rarr;</span>
-            </button>
+            <div class="sketch-card-actions">
+              <button class="btn-red-pill" id="hero-sketch-btn" type="button">
+                <span>Describe your task</span>
+                <span class="arrow">&rarr;</span>
+              </button>
+              <button class="btn-outline-pill open-fit-modal-btn" type="button">Book a free call</button>
+            </div>
           </div>
-        </div>
-
-        <div class="hero-secondary-cta">
-          <button class="btn-outline-pill open-fit-modal-btn" type="button">Book a free call</button>
         </div>
 
         <!-- Quick Pills Below Input -->
@@ -278,10 +279,10 @@
         </div>
         <h2 class="section-title">Examples of what I build</h2>
         <p class="section-lead-text" style="margin-bottom: 12px;">
-          Roofing and home services, clinics, salons, restaurants, real estate, and any business with repetitive work.
+          Common starting points. Every build is customized to your process, tools and rules.
         </p>
         <p class="section-lead-text">
-          Common starting points. Every build is customized to your process, tools and rules.
+          Roofing and home services, clinics, salons, restaurants, real estate, and any business with repetitive work.
         </p>
 
         <div class="local-biz-grid">
@@ -441,12 +442,20 @@
             <p class="vs-card-desc">
               Follows fixed steps you set, e.g. text back a missed call.
             </p>
+            <ul class="automate-group-list vs-examples-list">
+              <li>Text back a missed call</li>
+              <li>Send a quote reminder after 3 days</li>
+            </ul>
           </div>
           <div class="vs-card">
             <h3 class="vs-card-title">AI agent</h3>
             <p class="vs-card-desc">
               Reads a free-form customer message, works out what is needed, and takes the next step within your rules, e.g. collects job details and prepares a draft estimate.
             </p>
+            <ul class="automate-group-list vs-examples-list">
+              <li>Read a messy enquiry and pull out the details</li>
+              <li>Prepare a draft estimate for you to approve</li>
+            </ul>
           </div>
         </div>
 
@@ -930,11 +939,10 @@
             </div>
           </div>
           <div class="about-content">
-            <h2 class="section-title about-title">Hi, I'm Abhishek</h2>
+            <h2 class="section-title about-title">Hi, I'm Abhishek.</h2>
             <div class="about-text-group">
               <p class="about-p">
-                I started Leftclickceo to build practical automations for local businesses. No big team, no account
-                managers. You talk to me directly, and I build what you need.
+                I build custom AI automations and agents that take repetitive, manual work off your team's plate. You work with me directly, from the first call to launch, so what you ask for is exactly what gets built.
               </p>
               <p class="about-p">
                 I'll show you a working demo before you pay anything, and test it on your own business so you can see it work.
@@ -1075,7 +1083,7 @@
               <span class="faq-chevron">&plus;</span>
             </summary>
             <div class="faq-answer">
-              An automation follows fixed steps you set, e.g. text back a missed call. An AI agent reads a free-form customer message, works out what is needed, and takes the next step within your rules, e.g. collects job details and prepares a draft estimate. Often the best solution uses both, with a person approving anything important.
+              An automation follows fixed steps you set. An agent can understand free-form customer messages and decide the next step within your rules. Often the best solution uses both, with a person approving anything important.
             </div>
           </details>
         </div>
@@ -1294,6 +1302,10 @@
               <div class="opt-top"><span class="opt-icon">&#x23F1;</span><span class="opt-check">&check;</span></div>
               <span class="opt-title">Scheduling</span>
             </button>
+            <button class="fit-option-btn" data-val="data-entry">
+              <div class="opt-top"><span class="opt-icon">&#x25F7;</span><span class="opt-check">&check;</span></div>
+              <span class="opt-title">Data entry and reports</span>
+            </button>
             <button class="fit-option-btn" data-val="other">
               <div class="opt-top"><span class="opt-icon">&plus;</span><span class="opt-check">&check;</span></div>
               <span class="opt-title">Something else</span>
@@ -1454,6 +1466,7 @@
     </div>
   </div>
 
+  <script src="config.js"></script>
   <script src="index.js"></script>
 </body>
 
