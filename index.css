@@ -469,7 +469,7 @@ textarea:focus-visible {
 
 .hero-title-sub {
   display: block;
-  color: #666666;
+  color: #111111;
 }
 
 @media (min-width: 768px) {
@@ -3939,6 +3939,7 @@ textarea:focus-visible {
 }
 
 @media (max-width: 768px) {
+
   .btn-red-pill,
   .btn-dark-pill,
   .btn-outline-pill,
