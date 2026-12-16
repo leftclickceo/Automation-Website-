@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const openSketchBtns = document.querySelectorAll('.open-sketch-modal-btn');
   const modalSketchInput = document.getElementById('modal-sketch-input');
   const modalSketchUpdateBtn = document.getElementById('modal-sketch-update-btn');
-  const startingPointCards = document.querySelectorAll('.starting-point-card[data-prefill]');
+  const floatingPrefillBtns = document.querySelectorAll('.floating-badge[data-prefill]');
   const sketchCard = document.getElementById('sketch-card');
 
   const modalAgentTitle = document.getElementById('modal-agent-title');
@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  startingPointCards.forEach(card => {
+  floatingPrefillBtns.forEach(card => {
     card.addEventListener('click', () => {
       const prefill = card.getAttribute('data-prefill') || '';
       if (heroSketchInput) {
