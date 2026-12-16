@@ -85,14 +85,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (aboutLinkedinEl && siteConfig.linkedinUrl.trim()) {
     aboutLinkedinEl.href = siteConfig.linkedinUrl.trim();
     aboutLinkedinEl.style.display = 'inline-flex';
-    hasAboutLink = true;
   }
   if (aboutEmailEl && siteConfig.contactEmail.trim()) {
     const email = siteConfig.contactEmail.trim();
     aboutEmailEl.href = `mailto:${email}`;
-    aboutEmailEl.textContent = email;
+    aboutEmailEl.textContent = 'Email me';
+    aboutEmailEl.setAttribute('aria-label', `Email me at ${email}`);
     aboutEmailEl.style.display = 'inline-flex';
-    hasAboutLink = true;
   }
   if (footerEmailLink && siteConfig.contactEmail.trim()) {
     const email = siteConfig.contactEmail.trim();
@@ -104,14 +103,64 @@ document.addEventListener('DOMContentLoaded', () => {
     footerLinkedinLink.href = siteConfig.linkedinUrl.trim();
     footerLinkedinLink.style.display = 'inline-block';
   }
-  if (aboutLinksContainer && hasAboutLink) {
-    aboutLinksContainer.style.display = 'flex';
-  }
 
   // ========================================================
-  // 1. MOTION PREFERENCE
+  // 1. ROTATING HEADLINE WORD & MOTION PREFERENCE
   // ========================================================
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rotatingWordEl = document.getElementById('rotating-word');
+  if (rotatingWordEl) {
+    const words = ['lead', 'enquiry', 'quote', 'review', 'follow-up'];
+    let wordIdx = 0;
+    let rotateIntervalId = null;
+    let swapTimeoutId = null;
+    const intervalMs = prefersReducedMotion ? 3500 : 2200;
+    const fadeMs = 250;
+
+    const stepWord = () => {
+      rotatingWordEl.classList.add('is-out');
+      swapTimeoutId = setTimeout(() => {
+        wordIdx = (wordIdx + 1) % words.length;
+        rotatingWordEl.textContent = words[wordIdx];
+        rotatingWordEl.classList.remove('is-out');
+        if (!prefersReducedMotion) {
+          rotatingWordEl.classList.add('is-in');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              rotatingWordEl.classList.remove('is-in');
+            });
+          });
+        }
+      }, fadeMs);
+    };
+
+    const startRotation = () => {
+      if (rotateIntervalId !== null) return;
+      rotateIntervalId = setInterval(stepWord, intervalMs);
+    };
+
+    const stopRotation = () => {
+      if (rotateIntervalId !== null) {
+        clearInterval(rotateIntervalId);
+        rotateIntervalId = null;
+      }
+      if (swapTimeoutId !== null) {
+        clearTimeout(swapTimeoutId);
+        swapTimeoutId = null;
+      }
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopRotation();
+      } else {
+        startRotation();
+      }
+    });
+
+    window.addEventListener('pagehide', stopRotation);
+    startRotation();
+  }
 
   // ========================================================
   // 2. MOBILE DRAWER TOGGLE
@@ -143,8 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const openSketchBtns = document.querySelectorAll('.open-sketch-modal-btn');
   const modalSketchInput = document.getElementById('modal-sketch-input');
   const modalSketchUpdateBtn = document.getElementById('modal-sketch-update-btn');
-  const floatingPrefillBtns = document.querySelectorAll('.floating-badge[data-prefill]');
-  const sketchCard = document.getElementById('sketch-card');
+  const pillChips = document.querySelectorAll('.pill-chip');
 
   const modalAgentTitle = document.getElementById('modal-agent-title');
   const modalAgentSub = document.getElementById('modal-agent-sub');
@@ -239,14 +287,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  floatingPrefillBtns.forEach(card => {
-    card.addEventListener('click', () => {
-      const prefill = card.getAttribute('data-prefill') || '';
+  pillChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const text = chip.textContent.trim();
       if (heroSketchInput) {
-        heroSketchInput.value = prefill;
-        if (sketchCard) {
-          sketchCard.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-        }
+        heroSketchInput.value = text;
         heroSketchInput.focus();
       }
     });

@@ -98,59 +98,49 @@
     <section class="hero-section" id="hero">
       <div class="dot-grid-bg" aria-hidden="true"></div>
 
-      <!-- Floating Cards in Hero (outer margins on >=1440px, tidy 2x2 grid below hero on <1440px) -->
-      <div class="hero-floating-cards">
-        <button type="button" class="floating-badge badge-top-left" id="badge-top-left" data-prefill="I'd like to automate instant quotes for my business.">
-          <span class="badge-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <!-- Floating Badges in Hero (decorative, >=1280px outer gutters only) -->
+      <div class="floating-badge badge-top-left" id="badge-top-left" aria-hidden="true">
+        <span class="badge-check">&check;</span>
+        <div class="badge-text-group">
+          <span class="badge-title-row">
+            <span class="badge-title-text">Lead replied in 60 sec</span>
+            <span class="badge-example-tag">Example</span>
           </span>
-          <span class="badge-text-group">
-            <span class="badge-title-row">
-              <span class="badge-title">Instant quote</span>
-              <span class="badge-example-tag">EXAMPLE</span>
-            </span>
-            <span class="badge-desc">Job details in, draft quote out. You approve.</span>
-          </span>
-        </button>
+          <span class="badge-agent">LEAD RESPONDER</span>
+        </div>
+      </div>
 
-        <button type="button" class="floating-badge badge-top-right" id="badge-top-right" data-prefill="I'd like to automate missed-call text-back for my business.">
-          <span class="badge-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <div class="floating-badge badge-top-right" id="badge-top-right" aria-hidden="true">
+        <span class="badge-check">&check;</span>
+        <div class="badge-text-group">
+          <span class="badge-title-row">
+            <span class="badge-title-text">Quote sent for approval</span>
+            <span class="badge-example-tag">Example</span>
           </span>
-          <span class="badge-text-group">
-            <span class="badge-title-row">
-              <span class="badge-title">Missed-call text-back</span>
-              <span class="badge-example-tag">EXAMPLE</span>
-            </span>
-            <span class="badge-desc">Caller gets a text within seconds.</span>
-          </span>
-        </button>
+          <span class="badge-agent">QUOTE AGENT</span>
+        </div>
+      </div>
 
-        <button type="button" class="floating-badge badge-mid-left" id="badge-mid-left" data-prefill="I'd like to automate review requests for my business.">
-          <span class="badge-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <div class="floating-badge badge-mid-left" id="badge-mid-left" aria-hidden="true">
+        <span class="badge-check">&check;</span>
+        <div class="badge-text-group">
+          <span class="badge-title-row">
+            <span class="badge-title-text">Review request sent</span>
+            <span class="badge-example-tag">Example</span>
           </span>
-          <span class="badge-text-group">
-            <span class="badge-title-row">
-              <span class="badge-title">Review request</span>
-              <span class="badge-example-tag">EXAMPLE</span>
-            </span>
-            <span class="badge-desc">Asks for a Google review after each job.</span>
-          </span>
-        </button>
+          <span class="badge-agent">REVIEW AGENT</span>
+        </div>
+      </div>
 
-        <button type="button" class="floating-badge floating-badge--featured badge-bottom-right open-fit-modal-btn" id="badge-bottom-right">
-          <span class="badge-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <div class="floating-badge badge-bottom-right" id="badge-bottom-right" aria-hidden="true">
+        <span class="badge-check">&check;</span>
+        <div class="badge-text-group">
+          <span class="badge-title-row">
+            <span class="badge-title-text">Missed call texted back</span>
+            <span class="badge-example-tag">Example</span>
           </span>
-          <span class="badge-text-group">
-            <span class="badge-title-row">
-              <span class="badge-title">60-second fit test</span>
-              <span class="badge-free-tag">FREE</span>
-            </span>
-            <span class="badge-desc">Check if your workflow is worth automating.</span>
-          </span>
-        </button>
+          <span class="badge-agent">FRONT DESK AGENT</span>
+        </div>
       </div>
 
       <div class="hero-container">
@@ -162,7 +152,15 @@
 
         <!-- Hero Headline -->
         <h1 class="hero-title">
-          Custom AI automations and agents that handle your <span class="hero-highlight">leads, quotes and follow-ups</span>.
+          <span class="sr-only">Custom AI automations and agents that handle your leads, enquiries, quotes, reviews and follow-ups.</span>
+          <span class="hero-title-visual" aria-hidden="true">
+            <span class="hero-title-line1">Custom AI automations and agents</span>
+            <span class="hero-title-sub">
+              that handle your
+              <span class="rotating-word" id="rotating-word">lead</span>
+              work.
+            </span>
+          </span>
         </h1>
 
         <!-- Subtitle -->
@@ -188,6 +186,13 @@
           </div>
         </div>
         <p class="timezone-note">Based in Mumbai. Calls in US-friendly hours, shown in your own time zone when you book.</p>
+
+        <!-- Quick Pills Below Input -->
+        <div class="quick-pills-row">
+          <button type="button" class="pill-chip">Reply to every new enquiry within a minute</button>
+          <button type="button" class="pill-chip">Follow up on every quote automatically</button>
+          <button type="button" class="pill-chip">Ask every customer for a review</button>
+        </div>
       </div>
     </section>
 
@@ -989,23 +994,27 @@
           </div>
           <div class="about-content">
             <h2 class="section-title about-title">Hi, I'm Abhishek.</h2>
+            <p class="about-subline">Founder, Leftclickceo &middot; Based in Mumbai</p>
             <div class="about-text-group">
               <p class="about-p">
-                I build custom AI automations and agents that take repetitive, manual work off your team's plate. You work with me directly, from the first call to launch, so what you ask for is exactly what gets built.
+                I build custom AI automations and agents for local businesses, so your team spends less time on repetitive work like replying to enquiries, sending quotes and chasing follow-ups.
               </p>
               <p class="about-p">
-                I'll show you a working demo before you pay anything, and test it on your own business so you can see it work.
+                You work with me directly, from the first call to launch. I show you a working demo before you pay anything, and we test it on your own number before it goes live.
               </p>
               <p class="about-p">
-                I'm building this agency full-time and take on a small number of projects at a time.
+                I work with clients in the US and elsewhere over video call and email. I take on a small number of projects at a time, so each one gets proper attention.
               </p>
-              <p class="about-p">
-                [FILL IN: how you work with clients, e.g. video call + chat]
-              </p>
-              <div class="about-links" id="about-links" style="display: none;">
-                <a href="#" id="about-linkedin" class="about-link" target="_blank" rel="noopener noreferrer" style="display: none;">LinkedIn &rarr;</a>
-                <a href="#" id="about-email" class="about-link" style="display: none;">Email me &rarr;</a>
-              </div>
+            </div>
+            <div class="about-chips">
+              <span class="about-chip">Works with you directly</span>
+              <span class="about-chip">Demo before you pay</span>
+              <span class="about-chip">Based in Mumbai</span>
+            </div>
+            <div class="about-links" id="about-links">
+              <a href="#" id="about-linkedin" class="btn-outline-pill about-action-btn" target="_blank" rel="noopener noreferrer" style="display: none;">LinkedIn</a>
+              <a href="#" id="about-email" class="btn-outline-pill about-action-btn" style="display: none;">Email me</a>
+              <button type="button" class="btn-red-pill about-action-btn open-fit-modal-btn" data-calendly-trigger="true">Book a free call</button>
             </div>
           </div>
         </div>
