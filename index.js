@@ -3,12 +3,63 @@
  * Exactly matching the behavior and UX demonstrated in the preview
  */
 
-// Reads LINKEDIN_URL, CONTACT_EMAIL, and CALENDLY_URL from config.js
+// Reads LINKEDIN_URL, CONTACT_EMAIL, CALENDLY_URL, WEB3FORMS_ACCESS_KEY, and SITE_URL from config.js
 const siteConfig = {
   linkedinUrl: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.LINKEDIN_URL) ? SITE_CONFIG.LINKEDIN_URL : '',
   contactEmail: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.CONTACT_EMAIL) ? SITE_CONFIG.CONTACT_EMAIL : '',
-  calendlyUrl: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.CALENDLY_URL) ? SITE_CONFIG.CALENDLY_URL : ''
+  calendlyUrl: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.CALENDLY_URL) ? SITE_CONFIG.CALENDLY_URL : '',
+  web3formsAccessKey: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.WEB3FORMS_ACCESS_KEY) ? SITE_CONFIG.WEB3FORMS_ACCESS_KEY : '',
+  siteUrl: (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.SITE_URL) ? SITE_CONFIG.SITE_URL : ''
 };
+
+// Sync canonical and social image meta tags from SITE_CONFIG.SITE_URL
+(function syncSeoUrls() {
+  const baseUrl = siteConfig.siteUrl.trim().replace(/\/+$/, '');
+  if (!baseUrl) return;
+  const canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (canonicalEl) canonicalEl.setAttribute('href', `${baseUrl}/`);
+  const ogImg = document.querySelector('meta[property="og:image"]');
+  if (ogImg) ogImg.setAttribute('content', `${baseUrl}/og-image.png`);
+  const twImg = document.querySelector('meta[name="twitter:image"]');
+  if (twImg) twImg.setAttribute('content', `${baseUrl}/og-image.png`);
+})();
+
+const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+function buildFormErrorHtml() {
+  const contactEmail = siteConfig.contactEmail.trim();
+  if (contactEmail) {
+    return `Something went wrong sending this. Please email me directly at <a href="mailto:${contactEmail}">${contactEmail}</a>.`;
+  }
+  return 'Something went wrong sending this. Please try again.';
+}
+
+async function submitToWeb3Forms(formName, payload) {
+  const accessKey = siteConfig.web3formsAccessKey.trim();
+  if (!accessKey || /YOUR_|PLACEHOLDER|REPLACE/i.test(accessKey)) {
+    throw new Error('Missing or placeholder Web3Forms access key.');
+  }
+
+  const res = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      access_key: accessKey,
+      subject: `New Leftclickceo enquiry: ${formName}`,
+      from_name: 'Leftclickceo website',
+      ...payload
+    })
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.success !== true) {
+    throw new Error(data.message || `Server returned ${res.status}`);
+  }
+  return data;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -28,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutEmailEl = document.getElementById('about-email');
   const aboutLinksContainer = document.getElementById('about-links');
   const footerEmailLink = document.getElementById('footer-email-link');
+  const footerLinkedinLink = document.getElementById('footer-linkedin-link');
   let hasAboutLink = false;
 
   if (aboutLinkedinEl && siteConfig.linkedinUrl.trim()) {
@@ -48,6 +100,10 @@ document.addEventListener('DOMContentLoaded', () => {
     footerEmailLink.textContent = 'Contact';
     footerEmailLink.style.display = 'inline-block';
   }
+  if (footerLinkedinLink && siteConfig.linkedinUrl.trim()) {
+    footerLinkedinLink.href = siteConfig.linkedinUrl.trim();
+    footerLinkedinLink.style.display = 'inline-block';
+  }
   if (aboutLinksContainer && hasAboutLink) {
     aboutLinksContainer.style.display = 'flex';
   }
@@ -55,11 +111,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================================
   // 1. ROTATING HEADLINE WORD
   // ========================================================
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rotatingWordEl = document.getElementById('rotating-word');
   const words = ['follow-up', 'quoting', 'data-entry', 'booking'];
   let currentWordIdx = 0;
 
-  if (rotatingWordEl) {
+  if (rotatingWordEl && !prefersReducedMotion) {
     setInterval(() => {
       rotatingWordEl.classList.add('fade-out');
       setTimeout(() => {
@@ -82,12 +139,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('open');
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     mobileDrawer.querySelectorAll('a, button').forEach(el => {
       el.addEventListener('click', () => {
         mobileDrawer.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
@@ -135,8 +194,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  let lastSketchFocusTarget = null;
+
   function openSketchModal(data) {
     if (!sketchModal) return;
+    lastSketchFocusTarget = document.activeElement;
     modalAgentTitle.textContent = data.title;
     modalAgentSub.innerHTML = `For: &ldquo;${data.query}&rdquo;`;
     if (modalSketchInput) {
@@ -168,6 +230,8 @@ document.addEventListener('DOMContentLoaded', () => {
     sketchModal.classList.add('open');
     sketchModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
+    if (closeSketchBtn) closeSketchBtn.focus();
   }
 
   function closeSketchModal() {
@@ -175,6 +239,11 @@ document.addEventListener('DOMContentLoaded', () => {
     sketchModal.classList.remove('open');
     sketchModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    document.body.classList.remove('modal-open');
+    if (lastSketchFocusTarget && typeof lastSketchFocusTarget.focus === 'function') {
+      lastSketchFocusTarget.focus();
+      lastSketchFocusTarget = null;
+    }
   }
 
   if (closeSketchBtn) {
@@ -223,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       openSketchModal(buildGenericSketch(query));
     });
 
-    // Real backend submission for "Describe your task" modal form
+    // Web3Forms submission for "Describe your task" modal form
     if (sketchTaskForm) {
       sketchTaskForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -234,12 +303,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const nameEl = document.getElementById('sketch-name');
         const emailEl = document.getElementById('sketch-email');
-        const honeyEl = document.getElementById('sketch-honey');
+        const botcheckEl = document.getElementById('sketch-botcheck');
 
         const name = nameEl ? nameEl.value.trim() : '';
         const email = emailEl ? emailEl.value.trim() : '';
-        const _honey = honeyEl ? honeyEl.value : '';
-        const task = (modalSketchInput && modalSketchInput.value.trim()) || (modalAgentSub ? modalAgentSub.textContent : '');
+        const botcheckVal = botcheckEl ? botcheckEl.value.trim() : '';
+        const task = (modalSketchInput && modalSketchInput.value.trim()) || (modalAgentSub ? modalAgentSub.textContent.replace(/^For:\s*/i, '').trim() : '');
+
+        if (botcheckVal !== '') {
+          return;
+        }
+        if (!name) {
+          if (sketchErrorMessage) {
+            sketchErrorMessage.textContent = 'Please enter your name.';
+            sketchErrorMessage.classList.remove('hidden');
+          }
+          if (nameEl) nameEl.focus();
+          return;
+        }
+        if (!email || !EMAIL_RE.test(email)) {
+          if (sketchErrorMessage) {
+            sketchErrorMessage.textContent = 'Please enter a valid email address.';
+            sketchErrorMessage.classList.remove('hidden');
+          }
+          if (emailEl) emailEl.focus();
+          return;
+        }
+        if (!task) {
+          if (sketchErrorMessage) {
+            sketchErrorMessage.textContent = 'Please describe the task you want to automate.';
+            sketchErrorMessage.classList.remove('hidden');
+          }
+          if (modalSketchInput) modalSketchInput.focus();
+          return;
+        }
 
         const origText = sketchSubmitBtn ? sketchSubmitBtn.textContent : 'Send my task';
         if (sketchSubmitBtn) {
@@ -248,33 +345,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-          const res = await fetch('/api/submit', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              formType: 'task-sketch',
-              name,
-              email,
-              task,
-              _honey
-            })
+          await submitToWeb3Forms('Describe your task', {
+            name,
+            email,
+            replyto: email,
+            task,
+            botcheck: false
           });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.ok) {
-            throw new Error(data.error || `Server returned ${res.status}`);
-          }
           sketchTaskForm.classList.add('hidden');
-          if (sketchSuccessMessage) sketchSuccessMessage.classList.remove('hidden');
+          if (sketchSuccessMessage) {
+            sketchSuccessMessage.textContent = "Thanks, I've got your details. I'll email you to arrange a time.";
+            sketchSuccessMessage.classList.remove('hidden');
+          }
         } catch (err) {
           if (sketchErrorMessage) {
-            const contactEmail = siteConfig.contactEmail.trim();
-            const fallback = contactEmail
-              ? ` You can also email <a href="mailto:${contactEmail}">${contactEmail}</a> directly.`
-              : '';
-            sketchErrorMessage.innerHTML = `Could not send your task (${err.message || 'network error'}).${fallback}`;
+            sketchErrorMessage.innerHTML = buildFormErrorHtml();
             sketchErrorMessage.classList.remove('hidden');
           }
         } finally {
@@ -300,14 +385,16 @@ document.addEventListener('DOMContentLoaded', () => {
       userEditedSketchInput = true;
     });
 
-    setInterval(() => {
-      sketchPromptIdx = (sketchPromptIdx + 1) % sketchPrompts.length;
-      const nextText = sketchPrompts[sketchPromptIdx];
-      heroSketchInput.setAttribute('placeholder', nextText);
-      if (!userEditedSketchInput && document.activeElement !== heroSketchInput) {
-        heroSketchInput.value = nextText;
-      }
-    }, 3200);
+    if (!prefersReducedMotion) {
+      setInterval(() => {
+        sketchPromptIdx = (sketchPromptIdx + 1) % sketchPrompts.length;
+        const nextText = sketchPrompts[sketchPromptIdx];
+        heroSketchInput.setAttribute('placeholder', nextText);
+        if (!userEditedSketchInput && document.activeElement !== heroSketchInput) {
+          heroSketchInput.value = nextText;
+        }
+      }, 3200);
+    }
 
     heroSketchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -584,10 +671,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const fitErrorMessage = document.getElementById('fit-error-message');
   const fitSuccessMessage = document.getElementById('fit-success-message');
 
-  function openFitModal() {
+  let lastFitFocusTarget = null;
+  let currentFitFormMode = 'fit-test';
+
+  function openFitModal(mode = 'fit-test') {
     if (!fitModal) return;
+    currentFitFormMode = mode;
+    lastFitFocusTarget = document.activeElement;
     // Close sketch modal if open
-    closeSketchModal();
+    if (sketchModal && sketchModal.classList.contains('open')) {
+      sketchModal.classList.remove('open');
+      sketchModal.setAttribute('aria-hidden', 'true');
+    }
     if (fitForm) fitForm.classList.remove('hidden');
     if (fitSuccessMessage) fitSuccessMessage.classList.add('hidden');
     if (fitErrorMessage) {
@@ -597,7 +692,9 @@ document.addEventListener('DOMContentLoaded', () => {
     fitModal.classList.add('open');
     fitModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
     goToStep(1);
+    if (closeFitModalBtn) closeFitModalBtn.focus();
   }
 
   function closeFitModal() {
@@ -605,17 +702,23 @@ document.addEventListener('DOMContentLoaded', () => {
     fitModal.classList.remove('open');
     fitModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    document.body.classList.remove('modal-open');
+    if (lastFitFocusTarget && typeof lastFitFocusTarget.focus === 'function') {
+      lastFitFocusTarget.focus();
+      lastFitFocusTarget = null;
+    }
   }
 
   openFitBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const calendlyUrl = siteConfig.calendlyUrl.trim();
-      if (btn.hasAttribute('data-calendly-trigger') && calendlyUrl) {
+      const isBookingTrigger = btn.hasAttribute('data-calendly-trigger');
+      if (isBookingTrigger && calendlyUrl) {
         window.open(calendlyUrl, '_blank', 'noopener,noreferrer');
         return;
       }
-      openFitModal();
+      openFitModal(isBookingTrigger ? 'booking' : 'fit-test');
     });
   });
 
@@ -708,7 +811,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (back4) back4.addEventListener('click', () => goToStep(3));
 
-  // Real Form submission (sends to /api/submit serverless backend)
+  // Web3Forms submission (booking / fit test)
   if (fitForm) {
     fitForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -720,18 +823,53 @@ document.addEventListener('DOMContentLoaded', () => {
       const emailInput = document.getElementById('fit-email');
       const nameInput = document.getElementById('fit-name');
       const companyInput = document.getElementById('fit-company');
-      const honeyInput = document.getElementById('fit-honey');
+      const botcheckInput = document.getElementById('fit-botcheck');
 
       const email = emailInput ? emailInput.value.trim() : '';
       const name = nameInput ? nameInput.value.trim() : '';
       const company = companyInput ? companyInput.value.trim() : '';
-      const _honey = honeyInput ? honeyInput.value : '';
+      const botcheckVal = botcheckInput ? botcheckInput.value.trim() : '';
+
+      if (botcheckVal !== '') {
+        return;
+      }
+      if (!name) {
+        if (fitErrorMessage) {
+          fitErrorMessage.textContent = 'Please enter your name.';
+          fitErrorMessage.classList.remove('hidden');
+        }
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (!email || !EMAIL_RE.test(email)) {
+        if (fitErrorMessage) {
+          fitErrorMessage.textContent = 'Please enter a valid email address.';
+          fitErrorMessage.classList.remove('hidden');
+        }
+        if (emailInput) emailInput.focus();
+        return;
+      }
 
       const selectedWorkflows = Array.from(document.querySelectorAll('.fit-option-btn.selected'))
-        .map(btn => btn.textContent.trim());
+        .map(btn => btn.querySelector('.opt-title')?.textContent.trim() || btn.textContent.trim());
       const selectedVolume = document.querySelector('.fit-list-btn.selected')?.textContent.trim() || '';
       const selectedTools = Array.from(document.querySelectorAll('.stack-chip.selected'))
         .map(chip => chip.textContent.trim());
+
+      const formLabel = currentFitFormMode === 'booking' ? 'Book a call' : '60-second fit test';
+      const payload = {
+        name,
+        email,
+        replyto: email,
+        botcheck: false,
+        workflows: selectedWorkflows.join(', ') || 'None selected',
+        weekly_hours: selectedVolume || 'Not specified',
+        tools: selectedTools.join(', ') || 'None selected',
+        fit_result: resultTitle ? resultTitle.textContent.trim() : ''
+      };
+      if (company) {
+        payload.company = company;
+      }
 
       const originalBtnText = fitSubmitBtn ? fitSubmitBtn.textContent : 'Send request';
       if (fitSubmitBtn) {
@@ -740,41 +878,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        const response = await fetch('/api/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            formType: 'fit-test',
-            name,
-            email,
-            company,
-            workflows: selectedWorkflows.join(', ') || 'None selected',
-            weeklyHours: selectedVolume || 'Not specified',
-            tools: selectedTools.join(', ') || 'None selected',
-            assessment: resultTitle ? resultTitle.textContent : '',
-            _honey
-          })
-        });
-
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.ok) {
-          throw new Error(data.error || `Server returned ${response.status}`);
-        }
-
+        await submitToWeb3Forms(formLabel, payload);
         fitForm.classList.add('hidden');
         if (fitSuccessMessage) {
+          const successPara = fitSuccessMessage.querySelector('p');
+          if (successPara) {
+            successPara.textContent = "Thanks, I've got your details. I'll email you to arrange a time.";
+          }
           fitSuccessMessage.classList.remove('hidden');
         }
       } catch (err) {
         if (fitErrorMessage) {
-          const contactEmail = siteConfig.contactEmail.trim();
-          const fallbackMail = contactEmail
-            ? ` You can also email <a href="mailto:${contactEmail}">${contactEmail}</a> directly.`
-            : '';
-          fitErrorMessage.innerHTML = `Could not send your request (${err.message || 'network error'}). Please try again.${fallbackMail}`;
+          fitErrorMessage.innerHTML = buildFormErrorHtml();
           fitErrorMessage.classList.remove('hidden');
         }
       } finally {
@@ -1006,6 +1121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localDemoModal.classList.add('open');
     localDemoModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
 
     playLocalTimeline(data.steps, data.channel);
 
@@ -1020,6 +1136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localDemoModal.classList.remove('open');
     localDemoModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    document.body.classList.remove('modal-open');
     if (lastLocalFocusTarget && typeof lastLocalFocusTarget.focus === 'function') {
       lastLocalFocusTarget.focus();
     }
@@ -1096,5 +1213,88 @@ document.addEventListener('DOMContentLoaded', () => {
       closeLocalModal();
     }
   });
+
+  // Shared Tab focus trap for Sketch & Fit modals
+  function attachFocusTrap(modalEl) {
+    if (!modalEl) return;
+    modalEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusable = Array.from(modalEl.querySelectorAll(
+        'button:not([disabled]), [href], input:not([type="hidden"]):not(.hp-field), select, textarea, [tabindex]:not([tabindex="-1"])'
+      )).filter(el => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+  attachFocusTrap(sketchModal);
+  attachFocusTrap(fitModal);
+
+  // ========================================================
+  // 10. SCROLL REVEAL, NAV HIGHLIGHTING & STICKY MOBILE BAR
+  // ========================================================
+  const revealTargets = document.querySelectorAll('.section .section-title, .automate-group-card, .local-biz-card, .vs-card, .what-get-card, .pricing-split-card, .timeline-step');
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    revealTargets.forEach(el => el.classList.add('reveal-on-scroll'));
+    const revealObs = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    revealTargets.forEach(el => revealObs.observe(el));
+  }
+
+  // Highlight active nav link and toggle sticky mobile bar
+  const navSectionLinks = Array.from(document.querySelectorAll('.nav-links a.nav-link'));
+  const mobileStickyBar = document.getElementById('mobile-sticky-bar');
+  const heroSection = document.getElementById('hero');
+
+  function handleScrollUI() {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    if (mobileStickyBar && heroSection) {
+      const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+      if (scrollY > heroBottom - 80) {
+        mobileStickyBar.classList.add('visible');
+        mobileStickyBar.setAttribute('aria-hidden', 'false');
+      } else {
+        mobileStickyBar.classList.remove('visible');
+        mobileStickyBar.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    if (navSectionLinks.length > 0) {
+      let currentId = '';
+      navSectionLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const target = document.querySelector(href);
+        if (target && target.offsetTop <= scrollY + 140) {
+          currentId = href;
+        }
+      });
+      navSectionLinks.forEach(link => {
+        if (link.getAttribute('href') === currentId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+  }
+
+  window.addEventListener('scroll', handleScrollUI, { passive: true });
+  handleScrollUI();
 
 });

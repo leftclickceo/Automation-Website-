@@ -1,0 +1,5 @@
+# Update this URL when you connect a custom domain (also update SITE_URL in config.js, index.html, and sitemap.xml)
+User-agent: *
+Allow: /
+
+Sitemap: https://automation-website-theta.vercel.app/sitemap.xml

@@ -6,9 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leftclickceo | AI automations for local businesses</title>
   <meta name="description"
-    content="Leftclickceo | AI automations for local businesses" />
+    content="Custom AI automations and agents for local businesses. Missed-call text-back, instant quotes, booking, and reviews built around your tools." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <!-- Update these URLs (and SITE_URL in config.js, sitemap.xml, robots.txt) when you connect a custom domain -->
+  <link rel="canonical" href="https://automation-website-theta.vercel.app/" />
+  <meta property="og:type" content="website" />
   <meta property="og:title" content="Leftclickceo | AI automations for local businesses" />
-  <meta property="og:description" content="Leftclickceo | AI automations for local businesses" />
+  <meta property="og:description" content="Custom AI automations and agents for local businesses. Missed-call text-back, instant quotes, booking, and reviews built around your tools." />
+  <meta property="og:image" content="https://automation-website-theta.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Leftclickceo | AI automations for local businesses" />
+  <meta name="twitter:description" content="Custom AI automations and agents for local businesses. Missed-call text-back, instant quotes, booking, and reviews built around your tools." />
+  <meta name="twitter:image" content="https://automation-website-theta.vercel.app/og-image.png" />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +29,7 @@
   <link rel="stylesheet" href="index.css" />
 </head>
 
-<body class="site-body">
+<body class="site-body" id="top">
 
   <!-- ========================================================
        TOP ANNOUNCEMENT BAR
@@ -62,7 +71,7 @@
 
       <div class="header-actions">
         <button class="btn-dark-pill open-fit-modal-btn" data-calendly-trigger="true">Book a call</button>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span><span></span>
         </button>
       </div>
@@ -158,6 +167,7 @@
             </div>
           </div>
         </div>
+        <p class="prefer-write-note">Prefer to write first? <button type="button" class="prefer-write-link open-sketch-modal-btn">Describe your task instead.</button></p>
 
         <!-- Quick Pills Below Input -->
         <div class="quick-pills-row">
@@ -189,6 +199,30 @@
           <span class="metric-label">OWNERSHIP</span>
           <span class="metric-value">Workflows and prompts are yours</span>
         </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         WORKS WITH SECTION
+         ======================================================== -->
+    <section class="section works-with-section" id="works-with">
+      <div class="container">
+        <div class="section-badge">
+          <span class="red-sq"></span>
+          <span>WORKS WITH</span>
+        </div>
+        <h2 class="section-title">Built inside the tools you already use.</h2>
+        <div class="works-with-chips">
+          <span class="works-chip">Gmail</span>
+          <span class="works-chip">Outlook</span>
+          <span class="works-chip">Google Sheets</span>
+          <span class="works-chip">Google Calendar</span>
+          <span class="works-chip">WhatsApp</span>
+          <span class="works-chip">SMS</span>
+          <span class="works-chip">Slack</span>
+          <span class="works-chip">CRMs</span>
+        </div>
+        <p class="works-with-note">Integrations are confirmed for each project.</p>
       </div>
     </section>
 
@@ -278,12 +312,20 @@
           <span>EXAMPLES</span>
         </div>
         <h2 class="section-title">Examples of what I build</h2>
-        <p class="section-lead-text" style="margin-bottom: 12px;">
+        <p class="section-lead-text" style="margin-bottom: 18px;">
           Common starting points. Every build is customized to your process, tools and rules.
         </p>
-        <p class="section-lead-text">
-          Roofing and home services, clinics, salons, restaurants, real estate, and any business with repetitive work.
-        </p>
+        <div class="who-work-with-block">
+          <span class="who-label">WHO I WORK WITH</span>
+          <div class="works-with-chips">
+            <span class="works-chip">Roofing and home services</span>
+            <span class="works-chip">Clinics</span>
+            <span class="works-chip">Salons</span>
+            <span class="works-chip">Restaurants</span>
+            <span class="works-chip">Real estate</span>
+            <span class="works-chip">Other local businesses</span>
+          </div>
+        </div>
 
         <div class="local-biz-grid">
           <!-- Card 1: Missed-call text-back -->
@@ -431,9 +473,6 @@
         <div class="vs-grid">
           <div class="vs-card">
             <h3 class="vs-card-title">Automation</h3>
-            <p class="vs-card-desc">
-              Follows fixed steps you set, e.g. text back a missed call.
-            </p>
             <ul class="automate-group-list vs-examples-list">
               <li>Text back a missed call</li>
               <li>Send a quote reminder after 3 days</li>
@@ -441,9 +480,6 @@
           </div>
           <div class="vs-card">
             <h3 class="vs-card-title">AI agent</h3>
-            <p class="vs-card-desc">
-              Reads a free-form customer message, works out what is needed, and takes the next step within your rules, e.g. collects job details and prepares a draft estimate.
-            </p>
             <ul class="automate-group-list vs-examples-list">
               <li>Read a messy enquiry and pull out the details</li>
               <li>Prepare a draft estimate for you to approve</li>
@@ -612,6 +648,38 @@
             <h3 class="step-title">Go live</h3>
             <p class="step-desc">The automation goes live inside your existing tools with clear human handoff whenever a job falls outside your rules.</p>
             <div class="step-pill">Live with human handoff</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         WHAT YOU GET
+         ======================================================== -->
+    <section class="section what-you-get-section" id="what-you-get">
+      <div class="container">
+        <div class="section-badge">
+          <span class="red-sq"></span>
+          <span>WHAT YOU GET</span>
+        </div>
+        <h2 class="section-title">What you walk away with.</h2>
+
+        <div class="what-get-grid">
+          <div class="what-get-card">
+            <span class="what-get-num">01</span>
+            <p class="what-get-text">A mapped workflow: one page showing what happens, and when a person steps in.</p>
+          </div>
+          <div class="what-get-card">
+            <span class="what-get-num">02</span>
+            <p class="what-get-text">A working automation or AI agent, connected to the tools you already use.</p>
+          </div>
+          <div class="what-get-card">
+            <span class="what-get-num">03</span>
+            <p class="what-get-text">Tested on your own number and cases, with your approval before launch.</p>
+          </div>
+          <div class="what-get-card">
+            <span class="what-get-num">04</span>
+            <p class="what-get-text">A record of what was sent, and simple notes on how it works.</p>
           </div>
         </div>
       </div>
@@ -813,6 +881,7 @@
                 <span class="tier-cycle">15 minutes</span>
               </div>
               <button class="btn-outline-pill open-fit-modal-btn" data-calendly-trigger="true">Book my free call</button>
+              <p class="prefer-write-note prefer-write-note--left">Prefer to write first? <button type="button" class="prefer-write-link open-sketch-modal-btn">Describe your task instead.</button></p>
             </div>
             <div class="card-right-specs">
               <div class="spec-row">
@@ -922,7 +991,7 @@
         </div>
         <div class="about-layout">
           <div class="about-photo-wrapper">
-            <img src="abhishek.jpg" alt="Abhishek, founder of Leftclickceo" width="160" height="160" loading="lazy"
+            <img src="abhishek.webp" alt="Abhishek, founder of Leftclickceo" width="160" height="160" loading="lazy"
               class="about-photo-img"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div class="about-photo-fallback" aria-hidden="true" style="display: none;">
@@ -1101,6 +1170,7 @@
             Book a free call
           </button>
         </div>
+        <p class="prefer-write-note prefer-write-note--dark">Prefer to write first? <button type="button" class="prefer-write-link open-sketch-modal-btn">Describe your task instead.</button></p>
       </div>
     </section>
   </main>
@@ -1122,6 +1192,9 @@
           <span class="footer-brand-name">Leftclickceo</span>
         </div>
         <p class="footer-tagline">Custom AI automations and agents.</p>
+        <p class="footer-trust-list">
+          Fixed price, agreed upfront &middot; You approve before launch &middot; Human handoff built in &middot; Workflows and prompts are yours
+        </p>
       </div>
 
       <div class="footer-links-grid">
@@ -1134,19 +1207,16 @@
           <a href="#process" class="footer-link">How It Works</a>
         </div>
         <div class="footer-col">
-          <span class="footer-heading">COMMERCIAL</span>
-          <a href="#calculator" class="footer-link">ROI Calculator</a>
+          <span class="footer-heading">COMPANY</span>
           <a href="#pricing" class="footer-link">Pricing</a>
+          <a href="#calculator" class="footer-link">ROI Calculator</a>
           <a href="#faq" class="footer-link">FAQ</a>
           <button class="footer-link-btn open-fit-modal-btn" data-calendly-trigger="true">Book a Free Call</button>
           <a href="#" id="footer-email-link" class="footer-link" style="display: none;">Contact</a>
+          <a href="#" id="footer-linkedin-link" class="footer-link" target="_blank" rel="noopener noreferrer" style="display: none;">LinkedIn</a>
         </div>
         <div class="footer-col">
-          <span class="footer-heading">HOW I WORK</span>
-          <span class="footer-meta-item">Fixed price, agreed upfront</span>
-          <span class="footer-meta-item">You approve before launch</span>
-          <span class="footer-meta-item">Human handoff built in</span>
-          <span class="footer-meta-item">Workflows and prompts are yours</span>
+          <span class="footer-heading">LEGAL</span>
           <a href="privacy.html" class="footer-link">Privacy Policy</a>
           <a href="terms.html" class="footer-link">Terms of Service</a>
           <span class="footer-meta-item">&copy; 2026 Leftclickceo</span>
@@ -1212,14 +1282,15 @@
         </div>
       </div>
 
-      <form id="sketch-task-form" class="sketch-task-form" onsubmit="return false;">
+      <form id="sketch-task-form" class="sketch-task-form" onsubmit="return false;" novalidate>
         <p class="sketch-form-heading">Want me to build this for your business? Send your task:</p>
-        <input type="text" name="_honey" id="sketch-honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="text" name="botcheck" id="sketch-botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="sketch-form-row">
           <input type="text" id="sketch-name" required placeholder="Your name" aria-label="Your name" />
           <input type="email" id="sketch-email" required placeholder="Your email" aria-label="Your email" />
           <button type="submit" class="btn-red-pill" id="sketch-submit-btn">Send my task</button>
         </div>
+        <p class="form-privacy-note">I'll use these details only to reply to you. <a href="privacy.html">Privacy Policy</a></p>
         <div class="fit-error-message hidden" id="sketch-error-message" role="alert"></div>
       </form>
       <div class="sketch-success-message hidden" id="sketch-success-message">
@@ -1372,12 +1443,12 @@
             </p>
           </div>
 
-          <form id="fit-booking-form" class="fit-form-grid" onsubmit="return false;">
-            <input type="text" name="_honey" id="fit-honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <form id="fit-booking-form" class="fit-form-grid" onsubmit="return false;" novalidate>
+            <input type="text" name="botcheck" id="fit-botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="form-row">
               <div class="form-group flex-1">
                 <label for="fit-email">Work email</label>
-                <input type="email" id="fit-email" required placeholder="name@company.com" />
+                <input type="email" id="fit-email" required placeholder="you@yourbusiness.com" />
               </div>
               <div class="form-group flex-1">
                 <label for="fit-name">Your name</label>
@@ -1386,7 +1457,7 @@
             </div>
             <div class="form-group">
               <label for="fit-company">Company <span class="text-muted">(Optional)</span></label>
-              <input type="text" id="fit-company" placeholder="Acme Logistics" />
+              <input type="text" id="fit-company" placeholder="e.g. Smith Roofing" />
             </div>
 
             <div class="fit-error-message hidden" id="fit-error-message" role="alert"></div>
@@ -1395,6 +1466,7 @@
               <button type="button" class="btn-outline-pill-sm" id="fit-back-4">Back</button>
               <button type="submit" class="btn-dark-pill" id="fit-submit-btn">Send request</button>
             </div>
+            <p class="form-privacy-note">I'll use these details only to reply to you. <a href="privacy.html">Privacy Policy</a></p>
           </form>
 
           <div class="fit-success-message hidden" id="fit-success-message">
@@ -1470,6 +1542,14 @@
         </button>
       </div>
     </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Bar (<768px, shown after scrolling past hero) -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-hidden="true">
+    <button type="button" class="btn-red-pill w-full open-sketch-modal-btn">
+      <span>Describe your task</span>
+      <span class="arrow">&rarr;</span>
+    </button>
   </div>
 
   <script src="config.js"></script>
