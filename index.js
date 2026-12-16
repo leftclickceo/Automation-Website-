@@ -109,27 +109,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================
-  // 1. ROTATING HEADLINE WORD
+  // 1. MOTION PREFERENCE
   // ========================================================
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const rotatingWordEl = document.getElementById('rotating-word');
-  const words = ['follow-up', 'quoting', 'data-entry', 'booking'];
-  let currentWordIdx = 0;
-
-  if (rotatingWordEl && !prefersReducedMotion) {
-    setInterval(() => {
-      rotatingWordEl.classList.add('fade-out');
-      setTimeout(() => {
-        currentWordIdx = (currentWordIdx + 1) % words.length;
-        rotatingWordEl.textContent = words[currentWordIdx];
-        rotatingWordEl.classList.remove('fade-out');
-        rotatingWordEl.classList.add('fade-in');
-        setTimeout(() => {
-          rotatingWordEl.classList.remove('fade-in');
-        }, 250);
-      }, 250);
-    }, 2800);
-  }
 
   // ========================================================
   // 2. MOBILE DRAWER TOGGLE
@@ -161,7 +143,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const openSketchBtns = document.querySelectorAll('.open-sketch-modal-btn');
   const modalSketchInput = document.getElementById('modal-sketch-input');
   const modalSketchUpdateBtn = document.getElementById('modal-sketch-update-btn');
-  const pillChips = document.querySelectorAll('.pill-chip');
+  const startingPointCards = document.querySelectorAll('.starting-point-card[data-prefill]');
+  const sketchCard = document.getElementById('sketch-card');
 
   const modalAgentTitle = document.getElementById('modal-agent-title');
   const modalAgentSub = document.getElementById('modal-agent-sub');
@@ -256,11 +239,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  pillChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const text = chip.textContent.trim();
-      if (heroSketchInput) heroSketchInput.value = text;
-      openSketchModal(buildGenericSketch(text));
+  startingPointCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const prefill = card.getAttribute('data-prefill') || '';
+      if (heroSketchInput) {
+        heroSketchInput.value = prefill;
+        if (sketchCard) {
+          sketchCard.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        }
+        heroSketchInput.focus();
+      }
     });
   });
 
@@ -369,31 +357,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       });
-    }
-
-    // Rotate hero sketch input prompt when user hasn't edited it manually
-    const sketchPrompts = [
-      'Reply to every new enquiry',
-      'Follow up on every quote',
-      'Ask customers for a review',
-      'Text back missed calls'
-    ];
-    let sketchPromptIdx = 0;
-    let userEditedSketchInput = false;
-
-    heroSketchInput.addEventListener('input', () => {
-      userEditedSketchInput = true;
-    });
-
-    if (!prefersReducedMotion) {
-      setInterval(() => {
-        sketchPromptIdx = (sketchPromptIdx + 1) % sketchPrompts.length;
-        const nextText = sketchPrompts[sketchPromptIdx];
-        heroSketchInput.setAttribute('placeholder', nextText);
-        if (!userEditedSketchInput && document.activeElement !== heroSketchInput) {
-          heroSketchInput.value = nextText;
-        }
-      }, 3200);
     }
 
     heroSketchInput.addEventListener('keydown', (e) => {
@@ -947,8 +910,8 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     'whatsapp-booking': {
-      title: 'Text-message booking (SMS or WhatsApp)',
-      desc: 'Customers pick a time in chat and get a confirmation and a reminder.',
+      title: 'Text-message booking (SMS)',
+      desc: 'Customers pick a time in chat and get a confirmation and a reminder. Also available on WhatsApp where your customers use it.',
       rule: 'they need a reschedule or special request outside your booking rules.',
       channel: 'Text-Message Booking',
       steps: [

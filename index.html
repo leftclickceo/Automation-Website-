@@ -138,11 +138,9 @@
           <span>AI AUTOMATION FOR LOCAL BUSINESSES</span>
         </div>
 
-        <!-- Giant Rotating Headline -->
+        <!-- Hero Headline -->
         <h1 class="hero-title">
-          Custom AI automations and agents<br />
-          <span class="hero-title-sub">that take over your <span class="rotating-word" id="rotating-word">follow-up</span>
-            work.</span>
+          Custom AI automations and agents that handle your <span class="hero-highlight">leads, quotes and follow-ups</span>.
         </h1>
 
         <!-- Subtitle -->
@@ -153,8 +151,8 @@
         <!-- Interactive Agent Sketcher Box -->
         <div class="sketch-input-card" id="sketch-card">
           <div class="sketch-input-wrapper">
-            <input type="text" id="hero-sketch-input" class="hero-sketch-input" value="Reply to every new enquiry"
-              placeholder="Reply to every new enquiry" />
+            <input type="text" id="hero-sketch-input" class="hero-sketch-input"
+              placeholder="e.g. Reply to every new enquiry" aria-label="Describe the repetitive task you want to automate" />
           </div>
           <div class="sketch-card-footer">
             <span class="sketch-label-sub">GET A ROUGH AUTOMATION SKETCH</span>
@@ -167,13 +165,59 @@
             </div>
           </div>
         </div>
-        <p class="prefer-write-note">Prefer to write first? <button type="button" class="prefer-write-link open-sketch-modal-btn">Describe your task instead.</button></p>
+        <p class="timezone-note">Based in Mumbai. Calls in US-friendly hours, shown in your own time zone when you book.</p>
 
-        <!-- Quick Pills Below Input -->
-        <div class="quick-pills-row">
-          <button class="pill-chip" data-workflow="reply-lead">Reply to every new enquiry within a minute</button>
-          <button class="pill-chip" data-workflow="follow-quote">Follow up on every quote automatically</button>
-          <button class="pill-chip" data-workflow="ask-review">Ask every customer for a review</button>
+        <!-- Starting Points Action Boxes -->
+        <div class="starting-points-block">
+          <p class="starting-points-caption">Not sure? Pick the closest one. Every build is custom.</p>
+          <h2 class="starting-points-title">Pick a starting point</h2>
+          <div class="starting-points-grid">
+            <button type="button" class="starting-point-card" data-prefill="I'd like to automate instant quotes for my business.">
+              <span class="sp-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </span>
+              <span class="sp-title">Instant quotes</span>
+              <span class="sp-desc">Collect job details, draft a quote for you to approve.</span>
+            </button>
+            <button type="button" class="starting-point-card" data-prefill="I'd like to automate missed-call text-back for my business.">
+              <span class="sp-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="sp-title">Missed-call text-back</span>
+              <span class="sp-desc">Text the caller back within seconds.</span>
+            </button>
+            <button type="button" class="starting-point-card" data-prefill="I'd like to automate quote follow-ups for my business.">
+              <span class="sp-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </span>
+              <span class="sp-title">Quote follow-ups</span>
+              <span class="sp-desc">Remind customers who haven't replied.</span>
+            </button>
+            <button type="button" class="starting-point-card" data-prefill="I'd like to automate review requests for my business.">
+              <span class="sp-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <span class="sp-title">Review requests</span>
+              <span class="sp-desc">Ask for a Google review after each job.</span>
+            </button>
+            <button type="button" class="starting-point-card" data-prefill="I'd like to automate appointment reminders for my business.">
+              <span class="sp-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <span class="sp-title">Appointment reminders</span>
+              <span class="sp-desc">Confirm and remind, fewer no-shows.</span>
+            </button>
+            <button type="button" class="starting-point-card starting-point-card--featured open-fit-modal-btn">
+              <div class="sp-top-row">
+                <span class="sp-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span class="sp-free-tag">FREE</span>
+              </div>
+              <span class="sp-title">60-second fit test</span>
+              <span class="sp-desc">Check if your workflow is worth automating.</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -371,8 +415,8 @@
           <!-- Card 3: Text-message booking (SMS or WhatsApp) -->
           <div class="local-biz-card">
             <div class="local-card-top">
-              <h3 class="local-card-title">Text-message booking (SMS or WhatsApp)</h3>
-              <p class="local-card-desc">Customers pick a time in chat and get a confirmation and a reminder.</p>
+              <h3 class="local-card-title">Text-message booking (SMS)</h3>
+              <p class="local-card-desc">Customers pick a time in chat and get a confirmation and a reminder. Also available on WhatsApp where your customers use it.</p>
             </div>
             <div class="local-card-meta">
               <div class="local-card-rule-row">
@@ -488,55 +532,19 @@
         </div>
 
         <p class="vs-bottom-note">
-          Often the best solution uses both, with a person approving anything important.
+          Automation follows fixed steps. An AI agent reads a message and decides, and you approve anything important. Often the best solution uses both.
         </p>
       </div>
     </section>
 
     <!-- ========================================================
-         DARK TICKER TAPE / MARQUEE
-         ======================================================== -->
-    <section class="marquee-section" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-content">
-          <span>MISSED-CALL TEXT-BACK</span><span class="red-diamond">&diams;</span>
-          <span>AI RECEPTIONIST</span><span class="red-diamond">&diams;</span>
-          <span>TEXT-MESSAGE BOOKING (SMS OR WHATSAPP)</span><span class="red-diamond">&diams;</span>
-          <span>INSTANT QUOTES</span><span class="red-diamond">&diams;</span>
-          <span>REVIEW REQUESTS</span><span class="red-diamond">&diams;</span>
-          <span>WIN-BACK MESSAGES</span><span class="red-diamond">&diams;</span>
-          <span>MISSED-CALL TEXT-BACK</span><span class="red-diamond">&diams;</span>
-          <span>AI RECEPTIONIST</span><span class="red-diamond">&diams;</span>
-          <span>TEXT-MESSAGE BOOKING (SMS OR WHATSAPP)</span><span class="red-diamond">&diams;</span>
-          <span>INSTANT QUOTES</span><span class="red-diamond">&diams;</span>
-          <span>REVIEW REQUESTS</span><span class="red-diamond">&diams;</span>
-          <span>WIN-BACK MESSAGES</span><span class="red-diamond">&diams;</span>
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-          <span>MISSED-CALL TEXT-BACK</span><span class="red-diamond">&diams;</span>
-          <span>AI RECEPTIONIST</span><span class="red-diamond">&diams;</span>
-          <span>TEXT-MESSAGE BOOKING (SMS OR WHATSAPP)</span><span class="red-diamond">&diams;</span>
-          <span>INSTANT QUOTES</span><span class="red-diamond">&diams;</span>
-          <span>REVIEW REQUESTS</span><span class="red-diamond">&diams;</span>
-          <span>WIN-BACK MESSAGES</span><span class="red-diamond">&diams;</span>
-          <span>MISSED-CALL TEXT-BACK</span><span class="red-diamond">&diams;</span>
-          <span>AI RECEPTIONIST</span><span class="red-diamond">&diams;</span>
-          <span>TEXT-MESSAGE BOOKING (SMS OR WHATSAPP)</span><span class="red-diamond">&diams;</span>
-          <span>INSTANT QUOTES</span><span class="red-diamond">&diams;</span>
-          <span>REVIEW REQUESTS</span><span class="red-diamond">&diams;</span>
-          <span>WIN-BACK MESSAGES</span><span class="red-diamond">&diams;</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         SEE ONE WORK (Interactive Agent Runner)
+         SEE ONE IN ACTION (Interactive Agent Runner)
          ======================================================== -->
     <section class="section see-one-work-section" id="see-one-work">
       <div class="container">
         <div class="section-badge">
           <span class="red-sq"></span>
-          <span>SEE ONE WORK</span>
+          <span>SEE ONE IN ACTION</span>
         </div>
         <h2 class="section-title">
           Watch an automation finish a job. <span class="text-muted">Then hand the risky part to a person.</span>
@@ -828,12 +836,12 @@
             <div class="calc-divider"></div>
 
             <div class="calc-stat-row">
-              <span class="calc-stat-label">Hours handed back per year</span>
+              <span class="calc-stat-label">Estimated hours saved per year</span>
               <span class="calc-stat-val" id="display-hours-saved">260</span>
             </div>
 
             <div class="calc-stat-row">
-              <span class="calc-stat-label">Value of those hours</span>
+              <span class="calc-stat-label">Estimated value of those hours</span>
               <span class="calc-stat-val" id="display-value-saved">$7,800</span>
             </div>
 
@@ -861,6 +869,9 @@
         <p class="section-lead-text">
           No hourly billing and no surprises. You see the price before I build anything.
         </p>
+        <p class="pricing-honest-note">
+          Most projects are a one-time build fee, plus optional monthly support. The exact price is quoted after the free call.
+        </p>
 
         <!-- Trust Badges with Red Checkmarks -->
         <div class="pricing-trust-badges">
@@ -872,16 +883,17 @@
         <div class="pricing-cards-stack">
           <!-- Tier 1: Free call -->
           <div class="pricing-split-card">
-            <div class="featured-red-ribbon">START HERE</div>
             <div class="card-left-tier">
-              <h3 class="tier-title">Free call</h3>
-              <p class="tier-sub">Find the first automation worth building.</p>
-              <div class="tier-price-row">
-                <span class="tier-price">Free</span>
-                <span class="tier-cycle">15 minutes</span>
+              <div>
+                <div class="featured-red-ribbon">START HERE</div>
+                <h3 class="tier-title">Free call</h3>
+                <p class="tier-sub">Find the first automation worth building.</p>
+                <div class="tier-price-row">
+                  <span class="tier-price">Free</span>
+                  <span class="tier-cycle">15 minutes</span>
+                </div>
               </div>
               <button class="btn-outline-pill open-fit-modal-btn" data-calendly-trigger="true">Book my free call</button>
-              <p class="prefer-write-note prefer-write-note--left">Prefer to write first? <button type="button" class="prefer-write-link open-sketch-modal-btn">Describe your task instead.</button></p>
             </div>
             <div class="card-right-specs">
               <div class="spec-row">
@@ -932,6 +944,14 @@
               <div class="spec-row">
                 <span class="spec-label text-white-dim">TUNING</span>
                 <span class="spec-detail text-white">Small adjustments after launch are agreed on the call.</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label text-white-dim">PAYMENT</span>
+                <span class="spec-detail text-white">[FILL IN: e.g. deposit after you approve the demo, balance at launch. Card or bank transfer.]</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label text-white-dim">AGREEMENT</span>
+                <span class="spec-detail text-white">A simple written agreement before any work starts.</span>
               </div>
             </div>
           </div>
@@ -1007,6 +1027,12 @@
               <p class="about-p">
                 I'll show you a working demo before you pay anything, and test it on your own business so you can see it work.
               </p>
+              <p class="about-p">
+                I'm building this agency full-time and take on a small number of projects at a time.
+              </p>
+              <p class="about-p">
+                [FILL IN: how you work with clients, e.g. video call + chat]
+              </p>
               <div class="about-links" id="about-links" style="display: none;">
                 <a href="#" id="about-linkedin" class="about-link" target="_blank" rel="noopener noreferrer" style="display: none;">LinkedIn &rarr;</a>
                 <a href="#" id="about-email" class="about-link" style="display: none;">Email me &rarr;</a>
@@ -1049,9 +1075,7 @@
               <span class="faq-chevron">&plus;</span>
             </summary>
             <div class="faq-answer">
-              I set it up with the tools you already use where possible. I work under NDA, only access what each
-              workflow needs, and never use your data to train AI models. I agree the details with you on the free call, before
-              I build anything.
+              It runs in [FILL IN: tools/platforms]. Your data is stored in [FILL IN: where]. AI processing uses [FILL IN: AI provider]. I ask for only the access each automation needs, and you can revoke it anytime. At the end of a project, [FILL IN: how data is deleted/handed over].
             </div>
           </details>
 
@@ -1113,7 +1137,7 @@
               <span class="faq-chevron">&plus;</span>
             </summary>
             <div class="faq-answer">
-              Messages go only to people who contacted you or agreed to hear from you, every message has an opt-out, and I set up sending in line with the rules in your country.
+              Texts only go to people who contacted your business or opted in. Every message supports replying STOP to opt out immediately. US business texting requires carrier registration (A2P 10DLC), and I help set that up with you as part of the build.
             </div>
           </details>
 
@@ -1170,7 +1194,7 @@
             Book a free call
           </button>
         </div>
-        <p class="prefer-write-note prefer-write-note--dark">Prefer to write first? <button type="button" class="prefer-write-link open-sketch-modal-btn">Describe your task instead.</button></p>
+        <p class="timezone-note timezone-note--dark">Based in Mumbai. Calls in US-friendly hours, shown in your own time zone when you book.</p>
       </div>
     </section>
   </main>
